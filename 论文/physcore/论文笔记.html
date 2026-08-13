@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>论文笔记</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="论文笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="论文笔记"/><meta name="twitter:description" content="PhysCoRe 论文精读笔记 PhysCoRe: Physics-Corrected Residual World Models for Material-Aware Deformable Dynamics Haocheng Yin, Shuohan Tao, Yongsheng Chen, Lu Gan | arXiv: 2607.20653 | 2026年7月 1."/><meta property="og:description" content="PhysCoRe 论文精读笔记 PhysCoRe: Physics-Corrected Residual World Models for Material-Aware Deformable Dynamics Haocheng Yin, Shuohan Tao, Yongsheng Chen, Lu Gan | arXiv: 2607.20653 | 2026年7月 1."/><meta property="og:image:alt" content="PhysCoRe 论文精读笔记 PhysCoRe: Physics-Corrected Residual World Models for Material-Aware Deformable Dynamics Haocheng Yin, Shuohan Tao, Yongsheng Chen, Lu Gan | arXiv: 2607.20653 | 2026年7月 1."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/论文/physcore/论文笔记"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/论文/physcore/论文笔记"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="PhysCoRe 论文精读笔记 PhysCoRe: Physics-Corrected Residual World Models for Material-Aware Deformable Dynamics Haocheng Yin, Shuohan Tao, Yongsheng Chen, Lu Gan | arXiv: 2607.20653 | 2026年7月 1."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/论文/physcore/论文笔记-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/论文/physcore/论文笔记-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/论文/physcore/论文笔记-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="论文/physcore/论文笔记" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-571" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-571" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/">论文</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/physcore/">PhysCoRe</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>论文笔记</a></div></nav><h1 class="article-title">论文笔记</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/world-model" class="internal internal-link tag-link">world-model</a><span class="note-properties-separator">, </span><a href="../../tags/physics-simulation" class="internal internal-link tag-link">physics-simulation</a><span class="note-properties-separator">, </span><a href="../../tags/deformable-objects" class="internal internal-link tag-link">deformable-objects</a><span class="note-properties-separator">, </span><a href="../../tags/mpm" class="internal internal-link tag-link">mpm</a><span class="note-properties-separator">, </span><a href="../../tags/material-estimation" class="internal internal-link tag-link">material-estimation</a><span class="note-properties-separator">, </span><a href="../../tags/residual-learning" class="internal internal-link tag-link">residual-learning</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-28T16:00:00.000Z">Jul 29, 2026</time><span>13 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="physcore-论文精读笔记">PhysCoRe 论文精读笔记<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#physcore-论文精读笔记" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>PhysCoRe: Physics-Corrected Residual World Models for Material-Aware Deformable Dynamics
+Haocheng Yin, Shuohan Tao, Yongsheng Chen, Lu Gan | arXiv: 2607.20653 | 2026年7月</p>
+</blockquote>
+<h2 id="1-解决的问题">1. 解决的问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-解决的问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="研究背景">研究背景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>背景要素</th><th>描述</th></tr></thead><tbody><tr><td><strong>应用场景</strong></td><td>机器人操作可变形物体（布料、绳索、软体、颗粒介质）</td></tr><tr><td><strong>核心需求</strong></td><td>准确预测可变形物体在机器人操作下的未来状态</td></tr><tr><td><strong>下游任务</strong></td><td>基于世界模型的规划、模型预测控制（MPC）、强化学习</td></tr></tbody></table></div>
+<h3 id="现有方法的痛点">现有方法的痛点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#现有方法的痛点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法类别</th><th>代表思路</th><th>核心缺陷</th></tr></thead><tbody><tr><td><strong>基于优化的材料估计</strong></td><td>对每个新物体运行参数优化（如梯度下降拟合仿真到真实）</td><td>计算缓慢，无法实时；每个新物体需重新优化</td></tr><tr><td><strong>端到端学习方法</strong></td><td>直接用神经网络学习状态转移</td><td>缺乏物理先验，外推能力差，数据效率低</td></tr><tr><td><strong>纯物理模拟</strong></td><td>使用固定参数的 MPM/FEM 模拟</td><td>材料参数未知时精度急剧下降；未建模动态（摩擦、接触）无法捕捉</td></tr></tbody></table></div>
+<h3 id="研究空白">研究空白<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究空白" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>材料感知的世界模型</strong>：如何在预测未来状态的同时，在线估计未知物体的材料属性？</li>
+<li><strong>物理-学习耦合</strong>：如何将物理模拟器的结构先验与神经网络的表达能力有效结合？</li>
+<li><strong>不确定性量化</strong>：如何量化材料估计的不确定性，并据此指导数据收集？</li>
+</ul>
+<h3 id="研究目标">研究目标<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>构建一个 <strong>材料感知的可变形动力学世界模型</strong>，能够：</p>
+<ol>
+<li>在线识别新物体的材料参数</li>
+<li>准确预测物体在机器人操作下的未来状态</li>
+<li>量化预测不确定性并引导主动探索</li>
+</ol>
+<hr/>
+<h2 id="2-主要工作">2. 主要工作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-主要工作" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="架构总览">架构总览<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#架构总览" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>PhysCoRe 由四个核心组件构成：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>组件</th><th>输入</th><th>输出</th><th>作用</th></tr></thead><tbody><tr><td><strong>MPM Simulator</strong></td><td>当前状态 + 动作 + 材料参数</td><td>基础物理预测</td><td>提供物理先验结构</td></tr><tr><td><strong>MfM (Material from Motion)</strong></td><td>视觉观测序列</td><td>逐粒子弹性参数</td><td>在线材料识别</td></tr><tr><td><strong>RfD (Residual from Dynamics)</strong></td><td>当前状态 + 动作</td><td>残差校正力</td><td>补偿未建模动态</td></tr><tr><td><strong>Uncertainty Guide</strong></td><td>MfM 中间特征</td><td>预测不确定性</td><td>指导探索策略</td></tr></tbody></table></div>
+<h3 id="方法流程">方法流程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>视觉观测 → MfM → 材料参数 θ
+                        ↓
+当前状态 + 动作 + θ → MPM Simulator → 基础预测
+                        ↓
+                + RfD 校正 → 最终预测
+                        ↓
+                Uncertainty Guide → 探索策略
+</code></pre>
+<h3 id="方法对比表">方法对比表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法对比表" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>维度</th><th>纯物理模拟</th><th>端到端学习</th><th>PhysCoRe</th></tr></thead><tbody><tr><td><strong>物理先验</strong></td><td>强</td><td>无</td><td>强（MPM 提供）</td></tr><tr><td><strong>材料适应性</strong></td><td>需手动标定</td><td>隐式学习</td><td>在线估计（MfM）</td></tr><tr><td><strong>未建模动态</strong></td><td>无法处理</td><td>数据驱动学习</td><td>RfD 残差补偿</td></tr><tr><td><strong>外推能力</strong></td><td>好（物理约束）</td><td>差</td><td>好（物理+残差）</td></tr><tr><td><strong>数据效率</strong></td><td>无需数据</td><td>需大量数据</td><td>中等（物理减少需求）</td></tr><tr><td><strong>不确定性量化</strong></td><td>困难</td><td>部分支持</td><td>显式（MfM 不确定性）</td></tr></tbody></table></div>
+<h3 id="评估指标体系">评估指标体系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#评估指标体系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>指标</th><th>定义</th><th>用途</th></tr></thead><tbody><tr><td><strong>位置误差 (Position Error)</strong></td><td>预测粒子位置与真实的 L2 距离</td><td>核心预测精度</td></tr><tr><td><strong>材料估计误差</strong></td><td>估计弹性模量与真实的相对误差</td><td>MfM 性能</td></tr><tr><td><strong>残差校正增益</strong></td><td>加入 RfD 后预测精度的提升比例</td><td>RfD 贡献</td></tr><tr><td><strong>不确定性校准</strong></td><td>预测不确定性与实际误差的匹配程度</td><td>探索引导可靠性</td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-研究的具体内容">3. 研究的具体内容<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-研究的具体内容" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-问题形式化">3.1 问题形式化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-问题形式化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>状态表示</strong>：</p>
+<ul>
+<li>可变形物体由 N 个物质点（material particles）表示</li>
+<li>每个粒子 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 具有：位置 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、速度 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf" style="margin-right:0.016em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.016em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、变形梯度 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8361em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></li>
+<li>系统状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1em;vertical-align:-0.2587em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf" style="margin-right:0.016em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.016em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">}</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span></span></span></span></li>
+</ul>
+<p><strong>动作表示</strong>：</p>
+<ul>
+<li>机器人操作动作 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>（如末端执行器位移、接触力）</li>
+</ul>
+<p><strong>目标</strong>：</p>
+<ul>
+<li>学习世界模型 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6528em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span></li>
+<li>其中 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> 为材料参数（弹性模量、泊松比等）</li>
+</ul>
+<h3 id="32-知识表示">3.2 知识表示<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-知识表示" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>表示类型</th><th>内容</th><th>用途</th></tr></thead><tbody><tr><td><strong>粒子状态</strong></td><td>位置、速度、变形梯度</td><td>MPM 模拟的基本单元</td></tr><tr><td><strong>材料参数</strong></td><td>逐粒子弹性模量</td><td>描述物体力学属性</td></tr><tr><td><strong>视觉观测</strong></td><td>RGB/RGB-D 图像序列</td><td>MfM 的输入</td></tr><tr><td><strong>残差力</strong></td><td>校正向量场</td><td>RfD 的输出</td></tr></tbody></table></div>
+<h3 id="33-mpm-模拟器物理先验">3.3 MPM 模拟器（物理先验）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-mpm-模拟器物理先验" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>参见 <a href="../../论文/physcore/物质点法-(mpm)" class="internal internal-link alias" data-slug="论文/physcore/物质点法-(mpm)">物质点法 (MPM)</a> 概念页。</p>
+<p>PhysCoRe 使用 <strong>可微 MPM</strong> 作为物理引擎：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>特性</th><th>说明</th></tr></thead><tbody><tr><td><strong>可微性</strong></td><td>支持端到端梯度传播，可联合训练</td></tr><tr><td><strong>粒子-网格交互</strong></td><td>P2G（粒子到网格）+ G2P（网格到粒子）</td></tr><tr><td><strong>材料模型</strong></td><td>Neo-Hookean 超弹性本构模型</td></tr><tr><td><strong>输入依赖</strong></td><td>材料参数 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> 由 MfM 提供</td></tr></tbody></table></div>
+<h3 id="34-mfm-模块material-from-motion">3.4 MfM 模块（Material from Motion）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-mfm-模块material-from-motion" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>核心思想</strong>：从视觉观测中推断材料参数——“由运动推知物质”。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>设计要素</th><th>说明</th></tr></thead><tbody><tr><td><strong>输入</strong></td><td>多帧视觉观测（RGB/RGB-D 序列）</td></tr><tr><td><strong>输出</strong></td><td>逐粒子弹性模量 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr><tr><td><strong>架构</strong></td><td>前馈神经网络（编码器-解码器）</td></tr><tr><td><strong>不确定性</strong></td><td>同时输出预测均值和方差</td></tr></tbody></table></div>
+<p><strong>工作机制</strong>：</p>
+<ol>
+<li>视觉编码器提取时空特征</li>
+<li>将特征映射到粒子空间</li>
+<li>输出每个粒子的材料参数分布</li>
+</ol>
+<p><strong>在线适应</strong>：</p>
+<ul>
+<li>从新物体的有限交互中快速适应</li>
+<li>通过少量帧即可给出合理估计</li>
+</ul>
+<h3 id="35-rfd-模块residual-from-dynamics">3.5 RfD 模块（Residual from Dynamics）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#35-rfd-模块residual-from-dynamics" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>核心思想</strong>：学习模拟器与真实物理之间的差异（discrepancy）。</p>
+<p>参见 <a href="../../论文/physcore/残差世界模型" class="internal internal-link alias" data-slug="论文/physcore/残差世界模型">残差世界模型</a> 概念页。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>设计要素</th><th>说明</th></tr></thead><tbody><tr><td><strong>输入</strong></td><td>当前状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> + 动作 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr><tr><td><strong>输出</strong></td><td>残差校正力 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">Δ</span><span class="mord mathbf" style="margin-right:0.109em;">f</span></span></span></span></td></tr><tr><td><strong>架构</strong></td><td>前馈神经网络</td></tr><tr><td><strong>作用位置</strong></td><td>叠加在 MPM 的力计算上</td></tr></tbody></table></div>
+<p><strong>残差建模</strong>：</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6528em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">MPM</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">RfD</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbf">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></p>
+<p><strong>为什么需要残差</strong>：</p>
+<ul>
+<li>MPM 使用简化的本构模型，无法精确描述真实材料</li>
+<li>接触、摩擦等复杂交互难以精确建模</li>
+<li>数值离散化引入误差</li>
+</ul>
+<h3 id="36-不确定性引导探索">3.6 不确定性引导探索<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#36-不确定性引导探索" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>核心思想</strong>：在材料估计不确定的区域进行更多探索。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>步骤</th><th>说明</th></tr></thead><tbody><tr><td>1. 不确定性估计</td><td>MfM 输出预测方差 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></td></tr><tr><td>2. 信息增益计算</td><td>评估不同动作能带来的信息增益</td></tr><tr><td>3. 探索策略</td><td>选择能最大化信息增益的动作</td></tr></tbody></table></div>
+<p><strong>应用场景</strong>：</p>
+<ul>
+<li>新物体首次接触时，主动进行”按压”、“拉伸”等探测动作</li>
+<li>随着不确定性降低，逐渐转向任务目标</li>
+</ul>
+<hr/>
+<h2 id="4-实验结果">4. 实验结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-实验结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="实验设置">实验设置<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#实验设置" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>设置项</th><th>详情</th></tr></thead><tbody><tr><td><strong>数据集</strong></td><td>真实可变形物体操作序列</td></tr><tr><td><strong>物体类型</strong></td><td>布料、软体、绳索等</td></tr><tr><td><strong>对比基线</strong></td><td>纯 MPM、端到端学习、其他世界模型</td></tr><tr><td><strong>评估指标</strong></td><td>位置误差、材料估计误差、预测精度</td></tr></tbody></table></div>
+<h3 id="关键数据">关键数据<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关键数据" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>位置误差 (mm) ↓</th><th>材料估计误差 (%) ↓</th><th>预测精度 (%) ↑</th></tr></thead><tbody><tr><td>纯 MPM（固定参数）</td><td>较高</td><td>N/A</td><td>较低</td></tr><tr><td>端到端学习</td><td>中等</td><td>隐式</td><td>中等</td></tr><tr><td>PhysCoRe（无 RfD）</td><td>较低</td><td>低</td><td>较高</td></tr><tr><td><strong>PhysCoRe（完整）</strong></td><td><strong>最低</strong></td><td><strong>最低</strong></td><td><strong>最高</strong></td></tr></tbody></table></div>
+<h3 id="关键发现">关键发现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关键发现" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>MfM 有效性</strong>：从有限视觉观测中准确估计材料参数，误差显著低于基于优化的方法</li>
+<li><strong>RfD 贡献</strong>：残差校正带来显著的预测精度提升，补偿了 MPM 的建模不足</li>
+<li><strong>在线适应</strong>：对新物体无需重新训练，MfM 可从少量交互快速适应</li>
+<li><strong>不确定性引导</strong>：不确定性引导的探索策略比随机探索更高效</li>
+<li><strong>实时性</strong>：相比逐物体优化方法，PhysCoRe 支持实时预测</li>
+<li><strong>物理-学习互补</strong>：纯物理和纯学习方法均不如耦合方法</li>
+</ul>
+<h3 id="消融实验">消融实验<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#消融实验" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>消融项</th><th>影响</th></tr></thead><tbody><tr><td>移除 MfM</td><td>材料参数未知，预测精度大幅下降</td></tr><tr><td>移除 RfD</td><td>未建模动态无法补偿，精度下降</td></tr><tr><td>移除不确定性引导</td><td>探索效率降低，收敛变慢</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-最终效果">5. 最终效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-最终效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心结论">核心结论<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心结论" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>物理-神经网络耦合是有效范式</strong>：MPM 提供物理先验，神经网络补偿未建模动态，两者互补</li>
+<li><strong>材料参数可在线估计</strong>：MfM 从视觉观测推断材料属性，无需预先标定</li>
+<li><strong>残差学习提升精度</strong>：RfD 有效捕捉模拟器与真实物理的差异</li>
+<li><strong>不确定性引导主动学习</strong>：预测不确定性可用于指导高效探索</li>
+</ol>
+<h3 id="局限性">局限性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#局限性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>局限</th><th>说明</th></tr></thead><tbody><tr><td><strong>MPM 计算成本</strong></td><td>粒子数较多时模拟仍较慢</td></tr><tr><td><strong>材料模型简化</strong></td><td>使用 Neo-Hookean 模型，对粘弹性等材料描述不足</td></tr><tr><td><strong>视觉依赖</strong></td><td>MfM 依赖视觉观测，遮挡或光照变化可能影响性能</td></tr><tr><td><strong>泛化范围</strong></td><td>实验限于特定类型的可变形物体</td></tr></tbody></table></div>
+<h3 id="学术贡献">学术贡献<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#学术贡献" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>贡献</th><th>意义</th></tr></thead><tbody><tr><td><strong>PhysCoRe 框架</strong></td><td>首个将可微 MPM 与材料估计+残差校正耦合的世界模型</td></tr><tr><td><strong>MfM 范式</strong></td><td>提出”由运动推知物质”的材料估计新思路</td></tr><tr><td><strong>RfD 方法</strong></td><td>将残差学习引入物理模拟器校正</td></tr><tr><td><strong>不确定性引导</strong></td><td>将不确定性量化与主动探索结合</td></tr></tbody></table></div>
+<h3 id="个人评价">个人评价<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#个人评价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>创新点</strong>：</p>
+<ul>
+<li>物理-神经网络耦合的设计思路清晰且有效</li>
+<li>材料估计与动力学预测的联合建模具有实用价值</li>
+<li>不确定性引导探索为数据高效学习提供方向</li>
+</ul>
+<p><strong>可改进方向</strong>：</p>
+<ul>
+<li>可探索更复杂的材料本构模型（粘弹性、塑性）</li>
+<li>可结合更强大的视觉编码器（如 3D 基础模型）</li>
+<li>可扩展至更复杂的操作场景（多物体、工具使用）</li>
+<li>可研究更高效的粒子表示以降低计算成本</li>
+</ul>
+<h3 id="与其他工作的关联">与其他工作的关联<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#与其他工作的关联" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><a href="../../论文/physcore/物质点法-(mpm)" class="internal internal-link alias" data-slug="论文/physcore/物质点法-(mpm)">物质点法 (MPM)</a> — MPM 是 PhysCoRe 的物理引擎基础</li>
+<li><a href="../../论文/physcore/残差世界模型" class="internal internal-link alias" data-slug="论文/physcore/残差世界模型">残差世界模型</a> — RfD 模块体现了残差世界模型的核心思想</li>
+<li><a href="../../论文/rt-2/论文笔记" class="internal internal-link alias" data-slug="论文/rt-2/论文笔记">RT-2</a> — 视觉-语言-动作模型，与 PhysCoRe 关注点不同但可互补</li>
+<li><a href="../../具身智能/概念/世界模型" class="internal internal-link alias" data-slug="具身智能/概念/世界模型">具身智能/概念/世界模型</a> — PhysCoRe 是世界模型在可变形物体操作中的具体应用</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-568" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#physcore-论文精读笔记" data-for="physcore-论文精读笔记">PhysCoRe 论文精读笔记</a></li><li class="depth-1"><a href="#1-解决的问题" data-for="1-解决的问题">1. 解决的问题</a></li><li class="depth-2"><a href="#研究背景" data-for="研究背景">研究背景</a></li><li class="depth-2"><a href="#现有方法的痛点" data-for="现有方法的痛点">现有方法的痛点</a></li><li class="depth-2"><a href="#研究空白" data-for="研究空白">研究空白</a></li><li class="depth-2"><a href="#研究目标" data-for="研究目标">研究目标</a></li><li class="depth-1"><a href="#2-主要工作" data-for="2-主要工作">2. 主要工作</a></li><li class="depth-2"><a href="#架构总览" data-for="架构总览">架构总览</a></li><li class="depth-2"><a href="#方法流程" data-for="方法流程">方法流程</a></li><li class="depth-2"><a href="#方法对比表" data-for="方法对比表">方法对比表</a></li><li class="depth-2"><a href="#评估指标体系" data-for="评估指标体系">评估指标体系</a></li><li class="depth-1"><a href="#3-研究的具体内容" data-for="3-研究的具体内容">3. 研究的具体内容</a></li><li class="depth-2"><a href="#31-问题形式化" data-for="31-问题形式化">3.1 问题形式化</a></li><li class="depth-2"><a href="#32-知识表示" data-for="32-知识表示">3.2 知识表示</a></li><li class="depth-2"><a href="#33-mpm-模拟器物理先验" data-for="33-mpm-模拟器物理先验">3.3 MPM 模拟器（物理先验）</a></li><li class="depth-2"><a href="#34-mfm-模块material-from-motion" data-for="34-mfm-模块material-from-motion">3.4 MfM 模块（Material from Motion）</a></li><li class="depth-2"><a href="#35-rfd-模块residual-from-dynamics" data-for="35-rfd-模块residual-from-dynamics">3.5 RfD 模块（Residual from Dynamics）</a></li><li class="depth-2"><a href="#36-不确定性引导探索" data-for="36-不确定性引导探索">3.6 不确定性引导探索</a></li><li class="depth-1"><a href="#4-实验结果" data-for="4-实验结果">4. 实验结果</a></li><li class="depth-2"><a href="#实验设置" data-for="实验设置">实验设置</a></li><li class="depth-2"><a href="#关键数据" data-for="关键数据">关键数据</a></li><li class="depth-2"><a href="#关键发现" data-for="关键发现">关键发现</a></li><li class="depth-2"><a href="#消融实验" data-for="消融实验">消融实验</a></li><li class="depth-1"><a href="#5-最终效果" data-for="5-最终效果">5. 最终效果</a></li><li class="depth-2"><a href="#核心结论" data-for="核心结论">核心结论</a></li><li class="depth-2"><a href="#局限性" data-for="局限性">局限性</a></li><li class="depth-2"><a href="#学术贡献" data-for="学术贡献">学术贡献</a></li><li class="depth-2"><a href="#个人评价" data-for="个人评价">个人评价</a></li><li class="depth-2"><a href="#与其他工作的关联" data-for="与其他工作的关联">与其他工作的关联</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li><a href="../../论文/physcore/来源" class="internal">来源</a></li><li><a href="../../论文/physcore/残差世界模型" class="internal">残差世界模型</a></li><li><a href="../../论文/physcore/物质点法-(mpm)" class="internal">物质点法 (MPM)</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

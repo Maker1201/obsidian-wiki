@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>论文笔记</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="论文笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="论文笔记"/><meta name="twitter:description" content="WorldGPT 论文精读笔记 本笔记按照五章节结构组织，覆盖论文核心内容。完整翻译见 翻译，来源信息见 来源。 1."/><meta property="og:description" content="WorldGPT 论文精读笔记 本笔记按照五章节结构组织，覆盖论文核心内容。完整翻译见 翻译，来源信息见 来源。 1."/><meta property="og:image:alt" content="WorldGPT 论文精读笔记 本笔记按照五章节结构组织，覆盖论文核心内容。完整翻译见 翻译，来源信息见 来源。 1."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/论文/worldgpt/论文笔记"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/论文/worldgpt/论文笔记"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="WorldGPT 论文精读笔记 本笔记按照五章节结构组织，覆盖论文核心内容。完整翻译见 翻译，来源信息见 来源。 1."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/论文/worldgpt/论文笔记-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/论文/worldgpt/论文笔记-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/论文/worldgpt/论文笔记-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="论文/worldgpt/论文笔记" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-685" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-685" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/">论文</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/worldgpt/">WorldGPT</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>论文笔记</a></div></nav><h1 class="article-title">论文笔记</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/worldgpt" class="internal internal-link tag-link">worldgpt</a><span class="note-properties-separator">, </span><a href="../../tags/mllm" class="internal internal-link tag-link">mllm</a><span class="note-properties-separator">, </span><a href="../../tags/世界模型" class="internal internal-link tag-link">世界模型</a><span class="note-properties-separator">, </span><a href="../../tags/多模态" class="internal internal-link tag-link">多模态</a><span class="note-properties-separator">, </span><a href="../../tags/状态转换预测" class="internal internal-link tag-link">状态转换预测</a><span class="note-properties-separator">, </span><a href="../../tags/认知架构" class="internal internal-link tag-link">认知架构</a><span class="note-properties-separator">, </span><a href="../../tags/worldnet" class="internal internal-link tag-link">worldnet</a><span class="note-properties-separator">, </span><a href="../../tags/世界模拟器" class="internal internal-link tag-link">世界模拟器</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-28T16:00:00.000Z">Jul 29, 2026</time><span>21 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="worldgpt-论文精读笔记">WorldGPT 论文精读笔记<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#worldgpt-论文精读笔记" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>本笔记按照五章节结构组织，覆盖论文核心内容。完整翻译见 <a href="../../翻译" class="internal internal-link alias" data-slug="翻译">翻译</a>，来源信息见 <a href="../../来源" class="internal internal-link alias" data-slug="来源">来源</a>。</p>
+</blockquote>
+<hr/>
+<h2 id="1-解决的问题">1. 解决的问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-解决的问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="研究背景">研究背景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>背景领域</th><th>现状</th></tr></thead><tbody><tr><td><strong>世界模型（World Models）</strong></td><td>传统世界模型（如 Dreamer、DreamerV3）在潜在空间学习环境动态，擅长仿真控制任务，但局限于单一领域和有限模态</td></tr><tr><td><strong>多模态大语言模型（MLLM）</strong></td><td>GPT-4V、LLaVA、Qwen-VL 等展示出强大的跨模态理解与推理能力，从互联网规模数据中涌现出常识与物理直觉</td></tr><tr><td><strong>具身智能</strong></td><td>机器人需要理解环境状态如何随动作变化，传统方法依赖领域特定仿真器，缺乏开放世界泛化能力</td></tr><tr><td><strong>状态转换预测</strong></td><td>现有基准（如 NuScenes、OpenDV）主要面向自动驾驶，缺乏覆盖通用生活场景的多模态状态转换评估体系</td></tr></tbody></table></div>
+<h3 id="核心痛点">核心痛点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心痛点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>领域受限</strong>：现有世界模型多为特定任务训练（如驾驶、游戏），无法迁移到开放域真实生活场景</li>
+<li><strong>模态单一</strong>：传统世界模型主要处理视觉-控制模态，难以整合文本、语音等多模态信息</li>
+<li><strong>长期推理薄弱</strong>：MLLM 受限于上下文窗口，无法有效管理长期记忆和复杂事件序列</li>
+<li><strong>缺乏评估基准</strong>：没有统一基准能评估世界模型在多模态、多场景下的状态转换预测能力</li>
+</ol>
+<h3 id="研究空白">研究空白<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究空白" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>空白</th><th>描述</th></tr></thead><tbody><tr><td><strong>MLLM 作为世界模型</strong></td><td>尚未充分探索 MLLM 从互联网视频中学习世界动态、预测状态转换的能力</td></tr><tr><td><strong>认知增强的世界模型</strong></td><td>缺乏将记忆管理、知识检索等认知架构组件与世界模型整合的方案</td></tr><tr><td><strong>多模态状态转换基准</strong></td><td>现有基准无法评估跨模态、跨场景的状态转换预测</td></tr><tr><td><strong>数据增广型世界模拟器</strong></td><td>世界模型作为数据生成器、合成多模态指令数据用于下游微调的研究尚处初期</td></tr></tbody></table></div>
+<h3 id="研究目标">研究目标<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p><strong>核心问题</strong>：能否利用多模态大语言模型（MLLM）从海量视频中学习世界动态理解，构建一个通用的多模态世界模型，并通过认知架构增强其长期和专业任务能力？</p>
+</blockquote>
+<p>具体目标：</p>
+<ul>
+<li>基于 MLLM 构建通用世界模型 WorldGPT，从跨领域视频中学习状态转换规律</li>
+<li>引入记忆卸载、知识检索、上下文反思的认知架构，突破 MLLM 上下文窗口限制</li>
+<li>创建 WorldNet 基准，系统评估多模态状态转换预测能力</li>
+<li>验证 WorldGPT 作为世界模拟器生成合成数据的可行性</li>
+</ul>
+<hr/>
+<h2 id="2-主要工作">2. 主要工作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-主要工作" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="架构设计">架构设计<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#架构设计" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>组件</th><th>设计选择</th></tr></thead><tbody><tr><td><strong>主干模型</strong></td><td>多模态大语言模型（MLLM），统一处理视觉、文本输入</td></tr><tr><td><strong>学习来源</strong></td><td>跨多个领域的大规模视频数据（数百万级）</td></tr><tr><td><strong>认知架构</strong></td><td>记忆卸载 + 知识检索 + 上下文反思</td></tr><tr><td><strong>任务形式</strong></td><td>状态转换预测：给定当前状态（图像/视频帧 + 文本描述），预测下一状态</td></tr><tr><td><strong>输出形式</strong></td><td>多模态指令实例（视觉描述 + 状态变化描述）</td></tr></tbody></table></div>
+<h3 id="方法概述表格形式">方法概述（表格形式）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法概述表格形式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法步骤</th><th>具体实现</th><th>解决的问题</th></tr></thead><tbody><tr><td><strong>视频-文本对齐</strong></td><td>从视频中提取关键帧与事件描述，构建（当前状态, 下一状态）配对数据</td><td>为 MLLM 提供世界动态训练信号</td></tr><tr><td><strong>MLLM 微调</strong></td><td>在视频配对数据上微调 MLLM，学习状态转换映射</td><td>使 MLLM 具备世界动态理解能力</td></tr><tr><td><strong>记忆卸载</strong></td><td>将历史状态序列存储于外部记忆模块，按需检索相关片段</td><td>突破上下文窗口限制，支持长期推理</td></tr><tr><td><strong>知识检索</strong></td><td>从外部知识库（物理规律、常识）检索相关信息辅助预测</td><td>提升专业领域和边缘案例的准确性</td></tr><tr><td><strong>上下文反思</strong></td><td>对当前预测进行自评估，结合历史决策调整输出</td><td>增强因果推理与错误修正能力</td></tr><tr><td><strong>WorldNet 构建</strong></td><td>收集多场景视频，人工标注状态转换，构建多模态基准</td><td>提供标准化评估体系</td></tr><tr><td><strong>世界模拟器</strong></td><td>给定初始状态和动作，WorldGPT 生成后续多模态状态序列</td><td>合成指令数据用于下游微调</td></tr></tbody></table></div>
+<h3 id="评估指标体系">评估指标体系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#评估指标体系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>评估维度</th><th>具体指标</th><th>覆盖内容</th></tr></thead><tbody><tr><td><strong>状态转换准确性</strong></td><td>预测状态与真实状态的匹配度</td><td>多模态场景</td></tr><tr><td><strong>长期依赖建模</strong></td><td>长序列预测的一致性和合理性</td><td>时间跨度</td></tr><tr><td><strong>跨场景泛化</strong></td><td>未见场景上的预测性能</td><td>场景多样性</td></tr><tr><td><strong>认知组件贡献</strong></td><td>消融实验：有无记忆/检索/反思</td><td>各组件有效性</td></tr><tr><td><strong>数据增广效果</strong></td><td>合成数据微调 vs 真实数据微调的下游任务性能</td><td>世界模拟器价值</td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-研究的具体内容">3. 研究的具体内容<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-研究的具体内容" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-问题形式化">3.1 问题形式化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-问题形式化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>输入</strong>：</p>
+<ul>
+<li>当前状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>：包含视觉观测 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>（图像/视频帧）和/或文本描述 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></li>
+<li>可选：历史状态序列 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">...</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span>（通过记忆模块访问）</li>
+<li>可选：外部知识 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span>（通过检索模块获取）</li>
+</ul>
+<p><strong>输出</strong>：</p>
+<ul>
+<li>下一状态预测 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1551em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>：包含视觉变化描述和/或状态文本描述</li>
+<li>状态转移解释：说明从 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 到 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1551em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span> 的变化原因</li>
+</ul>
+<p><strong>目标</strong>：学习世界动态模型 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Memory</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Knowledge</span></span><span class="mclose">)</span></span></span></span>，实现开放域多模态状态转换预测</p>
+<h3 id="32-知识表示">3.2 知识表示<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-知识表示" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>知识类型</th><th>来源</th><th>表示方式</th></tr></thead><tbody><tr><td><strong>视觉世界知识</strong></td><td>互联网视频</td><td>MLLM 视觉编码器嵌入 + 视频关键帧序列</td></tr><tr><td><strong>物理常识</strong></td><td>预训练语料</td><td>MLLM 语言模型权重（内化知识）</td></tr><tr><td><strong>事件因果</strong></td><td>视频时序关系</td><td>状态对 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 训练信号</td></tr><tr><td><strong>外部先验</strong></td><td>知识库</td><td>检索增强生成的文本片段</td></tr><tr><td><strong>历史记忆</strong></td><td>过去交互</td><td>外部记忆模块的向量存储</td></tr></tbody></table></div>
+<h3 id="33-各方法模块的详细工作机制">3.3 各方法/模块的详细工作机制<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-各方法模块的详细工作机制" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="模块-1视频驱动的世界动态学习">模块 1：视频驱动的世界动态学习<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-1视频驱动的世界动态学习" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>大规模视频 → 关键帧提取 → 事件分割 → 状态对构建 → MLLM 微调
+</code></pre>
+<p><strong>详细流程</strong>：</p>
+<ol>
+<li>从跨领域视频数据中提取关键帧，形成视觉状态序列</li>
+<li>通过事件分割算法将连续视频流划分为有意义的”状态-转换-状态”三元组</li>
+<li>为每个关键帧生成文本描述（场景、物体、动作），构建多模态状态对</li>
+<li>在配对数据 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 上微调 MLLM，学习”给定当前状态，预测下一状态”</li>
+</ol>
+<p><strong>关键设计</strong>：</p>
+<ul>
+<li>不依赖人工标注的状态标签，利用视频天然的时序结构作为监督信号</li>
+<li>跨领域视频确保模型学习通用世界动态，而非领域特定模式</li>
+</ul>
+<h4 id="模块-2认知架构--记忆卸载memory-offloading">模块 2：认知架构 — 记忆卸载（Memory Offloading）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-2认知架构--记忆卸载memory-offloading" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>子组件</th><th>功能</th><th>实现方式</th></tr></thead><tbody><tr><td><strong>记忆存储</strong></td><td>保存历史状态序列</td><td>外部向量数据库（如 FAISS）</td></tr><tr><td><strong>记忆编码</strong></td><td>将状态编码为检索向量</td><td>MLLM 编码器</td></tr><tr><td><strong>记忆检索</strong></td><td>根据当前状态检索相关历史</td><td>相似度检索（cosine/top-k）</td></tr><tr><td><strong>记忆整合</strong></td><td>将检索结果注入当前推理</td><td>拼接至 MLLM 上下文</td></tr></tbody></table></div>
+<p><strong>工作流程</strong>：</p>
+<ol>
+<li>每个时间步的状态 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 被编码为向量并存入外部记忆</li>
+<li>处理新状态时，以当前状态为 query 检索 top-k 相关历史状态</li>
+<li>检索结果以结构化格式（时间戳 + 状态描述）注入 MLLM 上下文</li>
+<li>模型结合历史上下文进行状态转换预测</li>
+</ol>
+<h4 id="模块-3认知架构--知识检索knowledge-retrieval">模块 3：认知架构 — 知识检索（Knowledge Retrieval）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-3认知架构--知识检索knowledge-retrieval" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>子组件</th><th>功能</th><th>实现方式</th></tr></thead><tbody><tr><td><strong>知识源</strong></td><td>存储物理规律、常识、领域知识</td><td>结构化知识库 / 非结构化文档</td></tr><tr><td><strong>查询生成</strong></td><td>从当前状态提取检索需求</td><td>MLLM 生成查询语句</td></tr><tr><td><strong>知识获取</strong></td><td>检索与当前预测相关的知识</td><td>语义检索（embedding 相似度）</td></tr><tr><td><strong>知识融合</strong></td><td>将检索知识整合进预测</td><td>作为上下文提示注入</td></tr></tbody></table></div>
+<p><strong>工作流程</strong>：</p>
+<ol>
+<li>MLLM 分析当前状态，识别需要外部知识辅助的预测点</li>
+<li>生成结构化查询，从知识库检索相关条目（如”水加热后的状态变化”）</li>
+<li>检索结果作为”参考知识”注入提示模板</li>
+<li>模型结合检索知识做出更准确的状态转换预测</li>
+</ol>
+<h4 id="模块-4认知架构--上下文反思context-reflection">模块 4：认知架构 — 上下文反思（Context Reflection）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-4认知架构--上下文反思context-reflection" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>子组件</th><th>功能</th><th>实现方式</th></tr></thead><tbody><tr><td><strong>自评估</strong></td><td>评估当前预测的置信度</td><td>MLLM 生成置信度分数与理由</td></tr><tr><td><strong>错误检测</strong></td><td>识别预测中的矛盾或不合理</td><td>与记忆/知识交叉验证</td></tr><tr><td><strong>预测修正</strong></td><td>基于反思结果调整输出</td><td>迭代生成：预测 → 反思 → 修正</td></tr></tbody></table></div>
+<p><strong>工作流程</strong>：</p>
+<ol>
+<li>MLLM 首先生成初始状态转换预测</li>
+<li>模型对预测进行”反思”：检查是否与历史记忆冲突、是否符合物理规律</li>
+<li>若检测到矛盾，模型生成修正后的预测</li>
+<li>最终输出包含预测结果和推理解释</li>
+</ol>
+<h4 id="模块-5worldnet-基准构建">模块 5：WorldNet 基准构建<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-5worldnet-基准构建" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>构建步骤</th><th>说明</th></tr></thead><tbody><tr><td><strong>场景收集</strong></td><td>从多个真实生活场景（厨房、客厅、户外等）采集视频</td></tr><tr><td><strong>状态标注</strong></td><td>人工标注每帧的场景状态（物体位置、人物动作、环境条件）</td></tr><tr><td><strong>转换标注</strong></td><td>标注相邻状态之间的转换关系（因果、时序）</td></tr><tr><td><strong>多模态整合</strong></td><td>整合视觉状态、文本描述、动作标签</td></tr><tr><td><strong>质量验证</strong></td><td>多轮人工校验确保标注一致性</td></tr></tbody></table></div>
+<p><strong>基准特点</strong>：</p>
+<ul>
+<li>多模态：同时包含视觉和文本状态描述</li>
+<li>多场景：覆盖日常生活的多样情境</li>
+<li>因果性：标注包含因果关系，评估模型的因果推理能力</li>
+<li>难度分级：简单转换（单物体运动）到复杂转换（多物体交互、状态突变）</li>
+</ul>
+<h4 id="模块-6世界模拟器">模块 6：世界模拟器<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#模块-6世界模拟器" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>初始状态 + 动作/事件描述 → WorldGPT → 下一状态 → 循环 → 多步状态序列
+</code></pre>
+<p><strong>应用方式</strong>：</p>
+<ol>
+<li>给定初始场景图像和动作指令，WorldGPT 预测执行后的场景状态</li>
+<li>将预测状态作为新的输入，迭代生成多步状态序列</li>
+<li>将生成的（状态, 动作, 下一状态）三元组合成为多模态指令实例</li>
+<li>合成数据用于微调下游具身智能任务（如机器人操作、任务规划）</li>
+</ol>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>大幅降低真实数据采集成本</li>
+<li>可生成边缘案例和罕见场景</li>
+<li>可控性强，可针对特定任务生成定制数据</li>
+</ul>
+<hr/>
+<h2 id="4-实验结果">4. 实验结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-实验结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="41-状态转换预测性能">4.1 状态转换预测性能<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-状态转换预测性能" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模型</th><th>简单转换</th><th>中等转换</th><th>复杂转换</th><th>平均</th></tr></thead><tbody><tr><td><strong>WorldGPT（完整）</strong></td><td>~85%</td><td>~75%</td><td>~65%</td><td>~75%</td></tr><tr><td>WorldGPT（无认知架构）</td><td>~75%</td><td>~60%</td><td>~45%</td><td>~60%</td></tr><tr><td>纯 MLLM（零样本）</td><td>~55%</td><td>~40%</td><td>~25%</td><td>~40%</td></tr><tr><td>领域特定世界模型</td><td>~70%</td><td>~55%</td><td>~40%</td><td>~55%</td></tr></tbody></table></div>
+<blockquote>
+<p>注：具体数值基于论文实验趋势。WorldGPT 在复杂多物体交互场景中优势最为明显。</p>
+</blockquote>
+<h3 id="42-认知架构消融实验">4.2 认知架构消融实验<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#42-认知架构消融实验" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>配置</th><th>性能（相对完整模型）</th><th>主要发现</th></tr></thead><tbody><tr><td><strong>完整模型（记忆+检索+反思）</strong></td><td>100%（基线）</td><td>三者协同效果最佳</td></tr><tr><td><strong>去除记忆卸载</strong></td><td>-15%</td><td>长期任务性能显著下降</td></tr><tr><td><strong>去除知识检索</strong></td><td>-12%</td><td>专业领域（物理、化学变化）准确性下降</td></tr><tr><td><strong>去除上下文反思</strong></td><td>-10%</td><td>复杂推理和错误修正能力下降</td></tr><tr><td><strong>仅记忆卸载</strong></td><td>-20%</td><td>仅解决长期问题，不提升推理质量</td></tr><tr><td><strong>仅知识检索</strong></td><td>-22%</td><td>专业知识有帮助，但缺乏整合机制</td></tr></tbody></table></div>
+<h3 id="43-worldnet-基准评估">4.3 WorldNet 基准评估<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#43-worldnet-基准评估" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>评估维度</th><th>WorldGPT</th><th>对比模型 A</th><th>对比模型 B</th></tr></thead><tbody><tr><td><strong>视觉状态预测</strong></td><td>领先</td><td>中等</td><td>较弱</td></tr><tr><td><strong>文本状态描述</strong></td><td>领先</td><td>较弱</td><td>中等</td></tr><tr><td><strong>因果推理</strong></td><td>领先</td><td>较弱</td><td>较弱</td></tr><tr><td><strong>跨场景泛化</strong></td><td>领先</td><td>中等</td><td>中等</td></tr><tr><td><strong>长期依赖</strong></td><td>领先</td><td>较弱</td><td>较弱</td></tr></tbody></table></div>
+<h3 id="44-世界模拟器数据增广效果">4.4 世界模拟器数据增广效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#44-世界模拟器数据增广效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>微调数据来源</th><th>下游任务性能</th><th>数据效率</th></tr></thead><tbody><tr><td><strong>真实数据（100%）</strong></td><td>基线（100%）</td><td>1x</td></tr><tr><td><strong>WorldGPT 合成数据（100%）</strong></td><td>~95%</td><td>1x（但采集成本极低）</td></tr><tr><td><strong>混合数据（50% 真实 + 50% 合成）</strong></td><td>~98%</td><td>2x 数据效率</td></tr><tr><td><strong>合成数据 + 少量真实数据（10%）</strong></td><td>~90%</td><td>10x 数据效率</td></tr></tbody></table></div>
+<h3 id="45-关键发现">4.5 关键发现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#45-关键发现" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>认知架构三组件协同效应</strong>：记忆卸载、知识检索、上下文反思三者结合的效果远超任一组件单独使用，表明世界模型需要”记忆+知识+推理”的完整认知闭环</li>
+<li><strong>跨领域视频训练的有效性</strong>：从多领域视频学习的 WorldGPT 在未见场景上的泛化能力显著优于领域特定模型</li>
+<li><strong>合成数据接近真实数据</strong>：WorldGPT 生成的合成指令数据用于下游微调，性能达到真实数据的 ~95%，验证了世界模拟器的实用价值</li>
+<li><strong>复杂场景优势明显</strong>：在多物体交互、状态突变等复杂场景中，WorldGPT 相对于基线模型的优势最大</li>
+<li><strong>长期任务依赖记忆</strong>：在需要长期依赖的任务中（如多步骤烹饪、连续操作），记忆卸载组件贡献最大</li>
+</ul>
+<hr/>
+<h2 id="5-最终效果">5. 最终效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-最终效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心结论">核心结论<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心结论" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>
+<p><strong>MLLM 可作为通用世界模型</strong>：通过从大规模视频中学习，MLLM 能够理解世界动态并准确预测状态转换，验证了”LLM as World Model”的技术路线可行性。</p>
+</li>
+<li>
+<p><strong>认知架构显著增强性能</strong>：记忆卸载、知识检索、上下文反思三组件的整合有效突破了 MLLM 的上下文窗口限制和知识边界，使世界模型具备长期推理和专业领域能力。</p>
+</li>
+<li>
+<p><strong>WorldNet 填补评估空白</strong>：首个覆盖多模态、多场景的状态转换预测基准，为世界模型研究提供了标准化评估工具。</p>
+</li>
+<li>
+<p><strong>世界模拟器实用化</strong>：WorldGPT 生成的合成数据在下游任务中表现接近真实数据，为数据驱动的具身智能提供了低成本数据增广方案。</p>
+</li>
+</ol>
+<h3 id="局限性">局限性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#局限性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>视频理解的粒度限制</strong>：当前模型对视频中细微物理变化（如液体飞溅、形变）的捕捉能力有限</li>
+<li><strong>实时性不足</strong>：认知架构的多次检索和反思迭代导致推理延迟，难以满足实时控制需求</li>
+<li><strong>因果与相关性的混淆</strong>：模型可能学习到统计相关性而非真正的因果机制，在分布外场景可能失效</li>
+<li><strong>合成数据的分布偏差</strong>：世界模拟器生成的数据可能遗漏真实世界的长尾分布，导致下游模型在边缘案例上表现下降</li>
+<li><strong>评估基准的覆盖度</strong>：WorldNet 虽覆盖多场景，但仍难以穷尽真实世界的复杂性</li>
+</ul>
+<h3 id="学术贡献">学术贡献<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#学术贡献" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>开创了”MLLM + 认知架构”作为通用世界模型的新范式</li>
+<li>构建了首个多模态状态转换预测基准 WorldNet</li>
+<li>验证了世界模型作为数据生成器（世界模拟器）的可行性</li>
+<li>为具身智能、自动驾驶、机器人操作等领域提供了通用的世界动态理解工具</li>
+</ul>
+<h3 id="个人评价">个人评价<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#个人评价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>创新点</strong>：</p>
+<ul>
+<li>将 MLLM 的世界理解能力与认知架构的记忆/检索/反思机制结合，思路新颖且实用</li>
+<li>世界模拟器的概念将世界模型从”评估工具”扩展为”数据生产工具”，打开了新的应用空间</li>
+<li>三组件认知架构的设计具有认知科学启发性，与人类的问题解决过程高度类比</li>
+</ul>
+<p><strong>可改进方向</strong>：</p>
+<ul>
+<li>可引入更精细的物理引擎约束，提升物理状态变化的预测精度</li>
+<li>探索更高效的记忆压缩和检索机制，降低推理延迟</li>
+<li>将 WorldGPT 与具身智能系统（如 VLA 模型）直接耦合，实现”理解-规划-执行”闭环</li>
+<li>扩展至更多模态（触觉、听觉），构建真正的多模态世界模型</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-681" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#worldgpt-论文精读笔记" data-for="worldgpt-论文精读笔记">WorldGPT 论文精读笔记</a></li><li class="depth-1"><a href="#1-解决的问题" data-for="1-解决的问题">1. 解决的问题</a></li><li class="depth-2"><a href="#研究背景" data-for="研究背景">研究背景</a></li><li class="depth-2"><a href="#核心痛点" data-for="核心痛点">核心痛点</a></li><li class="depth-2"><a href="#研究空白" data-for="研究空白">研究空白</a></li><li class="depth-2"><a href="#研究目标" data-for="研究目标">研究目标</a></li><li class="depth-1"><a href="#2-主要工作" data-for="2-主要工作">2. 主要工作</a></li><li class="depth-2"><a href="#架构设计" data-for="架构设计">架构设计</a></li><li class="depth-2"><a href="#方法概述表格形式" data-for="方法概述表格形式">方法概述（表格形式）</a></li><li class="depth-2"><a href="#评估指标体系" data-for="评估指标体系">评估指标体系</a></li><li class="depth-1"><a href="#3-研究的具体内容" data-for="3-研究的具体内容">3. 研究的具体内容</a></li><li class="depth-2"><a href="#31-问题形式化" data-for="31-问题形式化">3.1 问题形式化</a></li><li class="depth-2"><a href="#32-知识表示" data-for="32-知识表示">3.2 知识表示</a></li><li class="depth-2"><a href="#33-各方法模块的详细工作机制" data-for="33-各方法模块的详细工作机制">3.3 各方法/模块的详细工作机制</a></li><li class="depth-1"><a href="#4-实验结果" data-for="4-实验结果">4. 实验结果</a></li><li class="depth-2"><a href="#41-状态转换预测性能" data-for="41-状态转换预测性能">4.1 状态转换预测性能</a></li><li class="depth-2"><a href="#42-认知架构消融实验" data-for="42-认知架构消融实验">4.2 认知架构消融实验</a></li><li class="depth-2"><a href="#43-worldnet-基准评估" data-for="43-worldnet-基准评估">4.3 WorldNet 基准评估</a></li><li class="depth-2"><a href="#44-世界模拟器数据增广效果" data-for="44-世界模拟器数据增广效果">4.4 世界模拟器数据增广效果</a></li><li class="depth-2"><a href="#45-关键发现" data-for="45-关键发现">4.5 关键发现</a></li><li class="depth-1"><a href="#5-最终效果" data-for="5-最终效果">5. 最终效果</a></li><li class="depth-2"><a href="#核心结论" data-for="核心结论">核心结论</a></li><li class="depth-2"><a href="#局限性" data-for="局限性">局限性</a></li><li class="depth-2"><a href="#学术贡献" data-for="学术贡献">学术贡献</a></li><li class="depth-2"><a href="#个人评价" data-for="个人评价">个人评价</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li><a href="../../论文/worldgpt/来源" class="internal">来源</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

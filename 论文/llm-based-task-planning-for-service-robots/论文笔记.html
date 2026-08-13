@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>论文笔记</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="论文笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="论文笔记"/><meta name="twitter:description" content="论文精读：LLM-based Task Planning for Service Robots (Review) 来源：论文/LLM-based Task Planning for Service Robots/来源 1."/><meta property="og:description" content="论文精读：LLM-based Task Planning for Service Robots (Review) 来源：论文/LLM-based Task Planning for Service Robots/来源 1."/><meta property="og:image:alt" content="论文精读：LLM-based Task Planning for Service Robots (Review) 来源：论文/LLM-based Task Planning for Service Robots/来源 1."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/论文/llm-based-task-planning-for-service-robots/论文笔记"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/论文/llm-based-task-planning-for-service-robots/论文笔记"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="论文精读：LLM-based Task Planning for Service Robots (Review) 来源：论文/LLM-based Task Planning for Service Robots/来源 1."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/论文/llm-based-task-planning-for-service-robots/论文笔记-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/论文/llm-based-task-planning-for-service-robots/论文笔记-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/论文/llm-based-task-planning-for-service-robots/论文笔记-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="论文/llm-based-task-planning-for-service-robots/论文笔记" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-484" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-484" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/">论文</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/llm-based-task-planning-for-service-robots/">LLM-based Task Planning for Service Robots</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>论文笔记</a></div></nav><h1 class="article-title">论文笔记</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/llm" class="internal internal-link tag-link">llm</a><span class="note-properties-separator">, </span><a href="../../tags/服务机器人" class="internal internal-link tag-link">服务机器人</a><span class="note-properties-separator">, </span><a href="../../tags/任务规划" class="internal internal-link tag-link">任务规划</a><span class="note-properties-separator">, </span><a href="../../tags/综述精读" class="internal internal-link tag-link">综述精读</a><span class="note-properties-separator">, </span><a href="../../tags/vlm" class="internal internal-link tag-link">vlm</a><span class="note-properties-separator">, </span><a href="../../tags/mllm" class="internal internal-link tag-link">mllm</a><span class="note-properties-separator">, </span><a href="../../tags/多模态" class="internal internal-link tag-link">多模态</a><span class="note-properties-separator">, </span><a href="../../tags/rag" class="internal internal-link tag-link">rag</a><span class="note-properties-separator">, </span><a href="../../tags/prompt" class="internal internal-link tag-link">prompt</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-13T16:00:00.000Z">Jul 14, 2026</time><span>14 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="论文精读llm-based-task-planning-for-service-robots-review">论文精读：LLM-based Task Planning for Service Robots (Review)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#论文精读llm-based-task-planning-for-service-robots-review" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>来源：<a href="../../论文/llm-based-task-planning-for-service-robots/来源" class="internal internal-link alias" data-slug="论文/llm-based-task-planning-for-service-robots/来源">论文/LLM-based Task Planning for Service Robots/来源</a></p>
+</blockquote>
+<hr/>
+<h2 id="1-解决的问题">1. 解决的问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-解决的问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="研究背景">研究背景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>背景要素</th><th>说明</th></tr></thead><tbody><tr><td><strong>服务机器人普及</strong></td><td>家用场景（桌面整理、清洁、养老护理）需求增长</td></tr><tr><td><strong>任务规划核心地位</strong></td><td>理解用户需求 → 分解目标 → 生成可执行动作序列</td></tr><tr><td><strong>传统方法局限</strong></td><td>依赖有限/确定/不变假设，容错低、扩展差、适应性弱</td></tr></tbody></table></div>
+<h3 id="核心痛点">核心痛点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心痛点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>动态非结构化环境</strong>：物体位置关系动态变化、杂乱、遮挡</li>
+<li><strong>感知-推理鸿沟</strong>：纯文本 LLM 缺乏空间感知，纯视觉缺乏语义理解</li>
+<li><strong>实时性与安全</strong>：LLM 推理延迟 + 幻觉风险 → 安全隐患</li>
+<li><strong>主动认知缺失</strong>：当前系统只能被动执行指令，无法自主推理规划</li>
+</ol>
+<h3 id="研究空白">研究空白<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究空白" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>已有综述覆盖 LLM+机器人通信/感知/control，但<strong>缺乏专门针对家庭服务机器人任务规划</strong>的系统分析</li>
+<li>现有分类法（按任务类型、按机器人类型）未能揭示<strong>跨模态协同</strong>与<strong>模态特定挑战</strong></li>
+</ul>
+<h3 id="研究目标">研究目标<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>构建以输入模态为中心的分类框架，系统分析 LLM 驱动的家庭服务机器人任务规划技术，识别关键挑战并提出 actionable 研究方向。</p>
+</blockquote>
+<hr/>
+<h2 id="2-主要工作">2. 主要工作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-主要工作" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="架构设计">架构设计<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#架构设计" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>用户指令 → [文本/视觉/音频/多模态输入] → LLM/VLM/ALM/MLLM → 任务分解 → 动作序列 → 执行
+</code></pre>
+<p><strong>LLM-based task planning 总体流程（论文 Fig. 2）：</strong></p>
+<p><img src="../../素材/llm-review_fig2_llm任务规划示意图.jpg" alt width="auto" height="auto"/></p>
+<blockquote>
+<p>图：基于 LLM 的服务机器人任务规划流程。机器人通过文本、视频、音频等形式获取输入信号，LLM 通过自然语言处理、任务分解等方式规划详细动作序列。</p>
+</blockquote>
+<h3 id="方法概述按模态分类">方法概述（按模态分类）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法概述按模态分类" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模态路线</th><th>核心方法</th><th>代表工作</th><th>关键特征</th></tr></thead><tbody><tr><td><strong>Text-based LLM</strong></td><td>PDDL 集成、CoT 提示、知识注入</td><td>LLM-grop、ProgPrompt、KnowNo</td><td>最高计算效率，但缺乏环境感知</td></tr><tr><td><strong>Vision-based (VLM)</strong></td><td>双编码器、跨模态 Transformer、场景图</td><td>VLMaps、GRID、VeriGraph、TaPA</td><td>桥接感知-推理鸿沟，支持空间推理</td></tr><tr><td><strong>Audio-based (ALM)</strong></td><td>对比学习、双编码器、语音交互</td><td>CLAP、AudioPaLM、SALM</td><td>支持视觉剥夺场景，噪声鲁棒性挑战</td></tr><tr><td><strong>Multimodal (MLLM)</strong></td><td>交叉注意力、Q-Former、门控融合</td><td>Flamingo、BLIP-2、LLaVA、PaLM-E</td><td>动态模态融合，支持复杂家居环境</td></tr></tbody></table></div>
+<h3 id="评估指标体系">评估指标体系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#评估指标体系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>维度</th><th>指标</th></tr></thead><tbody><tr><td><strong>规划质量</strong></td><td>任务成功率、计划可行性、物理可执行性</td></tr><tr><td><strong>效率</strong></td><td>推理延迟、计算资源占用</td></tr><tr><td><strong>鲁棒性</strong></td><td>动态环境适应性、错误恢复能力</td></tr><tr><td><strong>泛化性</strong></td><td>跨环境、跨任务、跨物体能力</td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-研究的具体内容">3. 研究的具体内容<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-研究的具体内容" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-llm-理论基础">3.1 LLM 理论基础<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-llm-理论基础" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>LLM 进化时间线（论文 Fig. 1）：</strong></p>
+<p><img src="../../素材/llm-review_fig1_llm进化时间线.jpg" alt width="auto" height="auto"/></p>
+<blockquote>
+<p>图：LLM 自 2019 年以来的发展时间线，标注了关键模型（T5、GPT-3、GLaM、GLM-130B、DeepSeek-v2 等）及其发布年份。</p>
+</blockquote>
+<h4 id="预训练架构三变体">预训练架构三变体<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#预训练架构三变体" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>架构</th><th>代表</th><th>特点</th></tr></thead><tbody><tr><td><strong>Causal Decoder</strong></td><td>GPT 系列</td><td>自回归生成，适合文本生成</td></tr><tr><td><strong>Encoder-Decoder</strong></td><td>T5</td><td>编码-解码分离，适合翻译/摘要</td></tr><tr><td><strong>Prefix Decoder</strong></td><td>GLM-130B</td><td>双向编码 + 自回归解码</td></tr></tbody></table></div>
+<h4 id="peft-vs-fft">PEFT vs FFT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#peft-vs-fft" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>参数更新量</th><th>资源需求</th><th>代表</th></tr></thead><tbody><tr><td><strong>Full Fine-tuning (FFT)</strong></td><td>100%</td><td>极高</td><td>传统微调</td></tr><tr><td><strong>PEFT</strong></td><td>&lt;5%</td><td>低</td><td>LoRA、Adapter、Prefix-tuning</td></tr></tbody></table></div>
+<h4 id="prompt-engineering-方法谱系">Prompt Engineering 方法谱系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#prompt-engineering-方法谱系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>Zero-shot → Few-shot → Chain-of-Thought → Recursive Prompting
+(无示例)    (少量示例)   (逐步推理)        (递归分解)
+</code></pre>
+<h4 id="rag-变体">RAG 变体<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#rag-变体" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>创新点</th></tr></thead><tbody><tr><td>MRAG</td><td>多头部注意力处理多方面问题</td></tr><tr><td>Adaptive-RAG</td><td>按查询复杂度动态选择策略</td></tr><tr><td>Self-RAG</td><td>检索 + 生成 + 自反思</td></tr><tr><td>IM-RAG</td><td>内省式独白支持多轮 RAG</td></tr></tbody></table></div>
+<h3 id="32-text-based-llm-任务规划">3.2 Text-based LLM 任务规划<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-text-based-llm-任务规划" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="按指令复杂度分类">按指令复杂度分类<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#按指令复杂度分类" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>复杂度</th><th>策略</th><th>代表方法</th></tr></thead><tbody><tr><td><strong>简单短程任务</strong></td><td>直接规划 + 知识注入</td><td>LLM-grop（语义常识→几何规划）、ProgPrompt（程序化提示）</td></tr><tr><td><strong>复杂长程任务</strong></td><td>层次分解 + 迭代框架</td><td>DELTA（自回归目标分解）、Plan-and-Act（规划-执行解耦）、HM-Diffuser（多尺度扩散）</td></tr></tbody></table></div>
+<h4 id="幻觉抑制策略">幻觉抑制策略<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#幻觉抑制策略" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>机制</th></tr></thead><tbody><tr><td><strong>KnowNo</strong></td><td>共形预测理论，提供统计保证</td></tr><tr><td><strong>CLARA</strong></td><td>不确定性分类 → 确定/不确定命令分流</td></tr><tr><td><strong>约束 LLM 提示</strong></td><td>特殊处理模块过滤不可行动作</td></tr></tbody></table></div>
+<h4 id="环境感知缺陷补偿">环境感知缺陷补偿<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#环境感知缺陷补偿" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>策略</th><th>代表</th><th>局限</th></tr></thead><tbody><tr><td><strong>静态知识注入</strong></td><td>LLM-grop、KGGPT</td><td>无法处理动态变化</td></tr><tr><td><strong>动态状态更新</strong></td><td>COWP（开放世界）</td><td>需要在线知识获取能力</td></tr></tbody></table></div>
+<h3 id="33-vision-based-vlm-任务规划">3.3 Vision-based VLM 任务规划<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-vision-based-vlm-任务规划" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="方法论创新">方法论创新<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法论创新" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方向</th><th>代表工作</th><th>核心机制</th></tr></thead><tbody><tr><td><strong>空间表示</strong></td><td>VLMaps</td><td>VLM 特征 + 3D 重建，支持”电视与沙发之间”类指令</td></tr><tr><td><strong>场景图</strong></td><td>GRID、VeriGraph</td><td>图注意力网络编码物体关系 + 迭代计划校正</td></tr><tr><td><strong>动态适应</strong></td><td>ReplanVLM</td><td>内/外部双循环错误纠正机制</td></tr><tr><td><strong>物理约束</strong></td><td>TaPA</td><td>LLM-VLM 对齐确保物理可执行性</td></tr><tr><td><strong>细粒度规划</strong></td><td>FGTP</td><td>物体本体知识对齐物体属性与图像</td></tr></tbody></table></div>
+<h4 id="主动任务认知">主动任务认知<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#主动任务认知" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>技术方向</th><th>代表</th><th>能力</th></tr></thead><tbody><tr><td><strong>图推理</strong></td><td>3D 场景图</td><td>动态更新环境理解</td></tr><tr><td><strong>VQA</strong></td><td>RobotVQA、SpatialRGPT</td><td>通过问答主动查询视觉理解</td></tr><tr><td><strong>多模态 CoT</strong></td><td>SpatialRGPT</td><td>逐步推理验证理解</td></tr></tbody></table></div>
+<blockquote>
+<p><strong>当前局限</strong>：大多数方法仍为<strong>被动响应</strong>而非<strong>主动触发</strong>，需要人类显式查询或预定义触发器。</p>
+</blockquote>
+<h3 id="34-audio-based-alm-任务规划">3.4 Audio-based ALM 任务规划<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-audio-based-alm-任务规划" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="基础架构">基础架构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基础架构" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模型</th><th>架构</th><th>创新</th></tr></thead><tbody><tr><td><strong>CLAP</strong></td><td>双编码器 + 对比学习</td><td>音频-文本联合空间</td></tr><tr><td><strong>AudioCLIP</strong></td><td>CLIP 扩展 + ESResNeXt</td><td>三模态（图/文/音频）融合</td></tr><tr><td><strong>Wav2CLIP</strong></td><td>投影到 CLIP 空间</td><td>零样本声音分类</td></tr></tbody></table></div>
+<h4 id="语音交互模型">语音交互模型<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#语音交互模型" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模型</th><th>特点</th></tr></thead><tbody><tr><td><strong>SALM</strong></td><td>冻结 LLM + 音频编码器 + LoRA，零样本上下文学习</td></tr><tr><td><strong>AudioPaLM</strong></td><td>PaLM-2 + AudioLM 统一，语音识别 + 语音到语音翻译</td></tr><tr><td><strong>Pengi</strong></td><td>所有音频任务统一为文本生成，无需任务特定微调</td></tr></tbody></table></div>
+<h4 id="挑战">挑战<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#挑战" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>复杂噪声环境鲁棒性不足</li>
+<li>方言/说话人差异适应困难</li>
+<li>情感韵律生成质量有限</li>
+</ul>
+<h3 id="35-multimodal-mllm-任务规划">3.5 Multimodal MLLM 任务规划<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#35-multimodal-mllm-任务规划" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>MLLM 架构对比（论文 Fig. 11-12）：</strong></p>
+<p><img src="../../素材/llm-review_fig11_flamingo架构.jpg" alt width="auto" height="auto"/></p>
+<blockquote>
+<p>图：Flamingo 架构。通过 Perceiver Resampler（查询-based 交叉注意力）连接强大的预训练视觉模型和语言模型，可处理任意交替的视觉和文本数据序列。</p>
+</blockquote>
+<p><img src="../../素材/llm-review_fig12_blip2示意图.jpg" alt width="auto" height="auto"/></p>
+<blockquote>
+<p>图：BLIP-2 架构。使用 Q-Former 从冻结的图像编码器中提取视觉特征，再通过交叉注意力与冻结的 LLM 交互。</p>
+</blockquote>
+<h4 id="典型架构对比">典型架构对比<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#典型架构对比" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>架构</th><th>视觉编码</th><th>语言模型</th><th>对齐机制</th></tr></thead><tbody><tr><td><strong>Flamingo</strong></td><td>预训练视觉模型</td><td>冻结 LLM</td><td>Perceiver Resampler 交叉注意力</td></tr><tr><td><strong>BLIP-2</strong></td><td>冻结编码器</td><td>冻结 LLM</td><td>Q-Former 查询向量</td></tr><tr><td><strong>LLaVA</strong></td><td>CLIP</td><td>Vicuna</td><td>投影层 + GPT-4 生成指令数据</td></tr><tr><td><strong>MiniGPT-4</strong></td><td>BLIP-2</td><td>Vicuna</td><td>单层投影</td></tr><tr><td><strong>mPLUG-Owl</strong></td><td>模块化</td><td>LLM</td><td>视觉知识模块 + 视觉抽象器</td></tr></tbody></table></div>
+<h4 id="四大融合技术">四大融合技术<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四大融合技术" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>技术</th><th>机制</th><th>代表</th></tr></thead><tbody><tr><td><strong>注意力机制</strong></td><td>跨模态动态关联 + 自模态关系捕捉</td><td>Flamingo、BLIP-2</td></tr><tr><td><strong>特征对齐</strong></td><td>对比学习构建共享隐空间</td><td>CLIP、Q-Former</td></tr><tr><td><strong>门控机制</strong></td><td>动态信息流控制、上下文感知特征注入</td><td>LLaMA-Adapter</td></tr><tr><td><strong>图神经网络</strong></td><td>多模态元素为图节点，空间/语义边连接</td><td>GRID、Veri-Graph</td></tr></tbody></table></div>
+<h4 id="具身智能新范式">具身智能新范式<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#具身智能新范式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>系统</th><th>架构特点</th><th>突破</th></tr></thead><tbody><tr><td><strong>Gemini Robotics</strong></td><td>设备端 VLA，RGB-D + LiDAR → 关节指令</td><td>绕过符号规划，降低延迟</td></tr><tr><td><strong>GR00T</strong></td><td>双系统：VLM 理解 + 扩散 Transformer 生成动作</td><td>GR00T-Dreams 将技能习得从月压缩到 36h</td></tr></tbody></table></div>
+<h4 id="闭环集成案例">闭环集成案例<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#闭环集成案例" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>系统</th><th>机制</th></tr></thead><tbody><tr><td><strong>Inner Monolog</strong></td><td>RGB-D 连续反馈 + VLM 动态更新计划</td></tr><tr><td><strong>AudioPaLM</strong></td><td>任务执行中语音自然语言修正</td></tr><tr><td><strong>RLHF 集成</strong></td><td>人类演示 + 纠正对齐物理约束</td></tr></tbody></table></div>
+<hr/>
+<h2 id="4-实验结果">4. 实验结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-实验结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote>
+<p>⚠️ 本文为<strong>综述论文</strong>，不包含原创实验。以下整理论文中引用的代表性定量结果。</p>
+</blockquote>
+<h3 id="关键发现">关键发现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关键发现" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>发现</th><th>说明</th></tr></thead><tbody><tr><td><strong>Text-based 效率最高</strong></td><td>但受限于环境感知，任务成功率依赖知识库质量</td></tr><tr><td><strong>VLMaps 空间定位</strong></td><td>支持非物体中心定位（如”电视与沙发之间”），这是纯 LLM 无法实现的</td></tr><tr><td><strong>CoT 提示有效</strong></td><td>逐步推理显著提升复杂任务性能，但对提示措辞敏感</td></tr><tr><td><strong>RAG 提升可靠性</strong></td><td>动态知识注入显著提升事实准确性和专业领域表现</td></tr><tr><td><strong>DeepSeek-v2 效率</strong></td><td>MLA 机制使推理吞吐量达 DeepSeek 的 5.76 倍</td></tr></tbody></table></div>
+<h3 id="各模态典型方法对比">各模态典型方法对比<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#各模态典型方法对比" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>模态分类法框架（论文 Fig. 3）：</strong></p>
+<p><img src="../../素材/llm-review_fig3_模态分类法.jpg" alt width="auto" height="auto"/></p>
+<blockquote>
+<p>图：LLM-based task planning 的分类框架。从输入模态角度将现有方法划分为 Text-based、Vision-based、Audio-based、Multimodal 四大类别。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>维度</th><th>Text</th><th>Vision</th><th>Audio</th><th>Multimodal</th></tr></thead><tbody><tr><td><strong>环境感知</strong></td><td>无</td><td>强</td><td>中</td><td>最强</td></tr><tr><td><strong>抽象推理</strong></td><td>最强</td><td>强</td><td>中</td><td>强</td></tr><tr><td><strong>计算效率</strong></td><td>最高</td><td>中</td><td>中</td><td>较低</td></tr><tr><td><strong>动态适应</strong></td><td>弱</td><td>强</td><td>中</td><td>最强</td></tr><tr><td><strong>硬件依赖</strong></td><td>低</td><td>中（相机）</td><td>中（麦克风）</td><td>高（多传感器）</td></tr></tbody></table></div>
+<h3 id="挑战现状">挑战现状<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#挑战现状" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>挑战</th><th>当前状态</th></tr></thead><tbody><tr><td><strong>实时性</strong></td><td>LLM 推理延迟仍为瓶颈，边缘计算部署是研究热点</td></tr><tr><td><strong>多模态融合</strong></td><td>异构数据对齐、权重平衡尚无统一方案</td></tr><tr><td><strong>主动认知</strong></td><td>多数系统仍为被动响应，主动触发机制匮乏</td></tr><tr><td><strong>触觉语言模型</strong></td><td>早期阶段，数据集稀缺，架构未成熟</td></tr><tr><td><strong>评估基准</strong></td><td>缺乏统一、公认的服务机器人任务规划评估标准</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-最终效果">5. 最终效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-最终效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心结论">核心结论<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心结论" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>模态中心分类法</strong>有效揭示了各技术路线的性能边界与适用场景</li>
+<li><strong>多模态融合</strong>（尤其 MLLM）是应对复杂家居环境的趋势</li>
+<li><strong>闭环集成</strong>（感知-规划-执行循环）是提升鲁棒性的关键</li>
+<li><strong>主动任务认知</strong>是下一个突破方向，需从被动响应转向自主推理</li>
+</ol>
+<h3 id="局限性">局限性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#局限性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>综述性质，无原创实验验证</li>
+<li>部分前沿工作（如 Gemini Robotics、GR00T）为同期预印本，未充分展开</li>
+<li>触觉模态仅简要讨论，缺乏深入分析</li>
+</ul>
+<h3 id="学术贡献">学术贡献<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#学术贡献" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>贡献</th><th>价值</th></tr></thead><tbody><tr><td><strong>首个模态中心分类框架</strong></td><td>为后续研究提供系统化分析视角</td></tr><tr><td><strong>识别关键挑战</strong></td><td>明确实时性、融合、主动认知、触觉四个主攻方向</td></tr><tr><td><strong>Actionable 研究路径</strong></td><td>每项挑战对应具体可执行的研究建议</td></tr></tbody></table></div>
+<h3 id="个人评价">个人评价<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#个人评价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>维度</th><th>评价</th></tr></thead><tbody><tr><td><strong>创新性</strong></td><td>★★★★☆ 分类法视角新颖，但非技术方法创新</td></tr><tr><td><strong>系统性</strong></td><td>★★★★★ 覆盖全面，从基础技术到应用闭环</td></tr><tr><td><strong>时效性</strong></td><td>★★★★★ 引用截至 2025 年初最新工作（GR00T、Gemini Robotics）</td></tr><tr><td><strong>实用性</strong></td><td>★★★★☆ 适合研究者快速建立领域全景认知</td></tr><tr><td><strong>可改进方向</strong></td><td>可增加定量对比实验；触觉模态可单独深入；与各模态失败案例分析</td></tr></tbody></table></div>
+<hr/>
+<h2 id="关联阅读">关联阅读<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关联阅读" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../论文/llm-as-bt-planner/论文笔记" class="internal internal-link alias" data-slug="论文/llm-as-bt-planner/论文笔记">LLM-as-BT-Planner</a> — Text-based LLM 规划的具体实例</li>
+<li><a href="../../论文/video-to-bt/论文笔记" class="internal internal-link alias" data-slug="论文/video-to-bt/论文笔记">Video-to-BT</a> — Vision-based 规划的具体实例</li>
+<li><a href="../../具身智能/概念/vla-视觉-语言-动作模型" class="internal internal-link alias" data-slug="具身智能/概念/vla-视觉-语言-动作模型">VLA</a> — 论文第 7.2 节讨论的端到端路线</li>
+<li><a href="../../具身智能/概念/code-as-policies" class="internal internal-link alias" data-slug="具身智能/概念/code-as-policies">具身智能/概念/Code as Policies</a> — Code generation 路线的代表</li>
+<li><a href="../../论文/llm-based-task-planning-for-service-robots/vlm-规划架构" class="internal internal-link alias" data-slug="论文/llm-based-task-planning-for-service-robots/vlm-规划架构">VLM 规划架构</a> — 本文创建的 VLM 规划框架详解</li>
+<li><a href="../../论文/llm-based-task-planning-for-service-robots/主动任务认知" class="internal internal-link alias" data-slug="论文/llm-based-task-planning-for-service-robots/主动任务认知">主动任务认知</a> — 本文创建的主动认知概念</li>
+<li><a href="../../论文/llm-based-task-planning-for-service-robots/模态中心分类法" class="internal internal-link alias" data-slug="论文/llm-based-task-planning-for-service-robots/模态中心分类法">模态中心分类法</a> — 本文创建的分类框架</li>
+<li><a href="../../论文/llm-based-task-planning-for-service-robots/音频语言模型-alm" class="internal internal-link alias" data-slug="论文/llm-based-task-planning-for-service-robots/音频语言模型-alm">音频语言模型 ALM</a> — 本文创建的 ALM 概念</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-481" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#论文精读llm-based-task-planning-for-service-robots-review" data-for="论文精读llm-based-task-planning-for-service-robots-review">论文精读：LLM-based Task Planning for Service Robots (Review)</a></li><li class="depth-1"><a href="#1-解决的问题" data-for="1-解决的问题">1. 解决的问题</a></li><li class="depth-2"><a href="#研究背景" data-for="研究背景">研究背景</a></li><li class="depth-2"><a href="#核心痛点" data-for="核心痛点">核心痛点</a></li><li class="depth-2"><a href="#研究空白" data-for="研究空白">研究空白</a></li><li class="depth-2"><a href="#研究目标" data-for="研究目标">研究目标</a></li><li class="depth-1"><a href="#2-主要工作" data-for="2-主要工作">2. 主要工作</a></li><li class="depth-2"><a href="#架构设计" data-for="架构设计">架构设计</a></li><li class="depth-2"><a href="#方法概述按模态分类" data-for="方法概述按模态分类">方法概述（按模态分类）</a></li><li class="depth-2"><a href="#评估指标体系" data-for="评估指标体系">评估指标体系</a></li><li class="depth-1"><a href="#3-研究的具体内容" data-for="3-研究的具体内容">3. 研究的具体内容</a></li><li class="depth-2"><a href="#31-llm-理论基础" data-for="31-llm-理论基础">3.1 LLM 理论基础</a></li><li class="depth-2"><a href="#32-text-based-llm-任务规划" data-for="32-text-based-llm-任务规划">3.2 Text-based LLM 任务规划</a></li><li class="depth-2"><a href="#33-vision-based-vlm-任务规划" data-for="33-vision-based-vlm-任务规划">3.3 Vision-based VLM 任务规划</a></li><li class="depth-2"><a href="#34-audio-based-alm-任务规划" data-for="34-audio-based-alm-任务规划">3.4 Audio-based ALM 任务规划</a></li><li class="depth-2"><a href="#35-multimodal-mllm-任务规划" data-for="35-multimodal-mllm-任务规划">3.5 Multimodal MLLM 任务规划</a></li><li class="depth-1"><a href="#4-实验结果" data-for="4-实验结果">4. 实验结果</a></li><li class="depth-2"><a href="#关键发现" data-for="关键发现">关键发现</a></li><li class="depth-2"><a href="#各模态典型方法对比" data-for="各模态典型方法对比">各模态典型方法对比</a></li><li class="depth-2"><a href="#挑战现状" data-for="挑战现状">挑战现状</a></li><li class="depth-1"><a href="#5-最终效果" data-for="5-最终效果">5. 最终效果</a></li><li class="depth-2"><a href="#核心结论" data-for="核心结论">核心结论</a></li><li class="depth-2"><a href="#局限性" data-for="局限性">局限性</a></li><li class="depth-2"><a href="#学术贡献" data-for="学术贡献">学术贡献</a></li><li class="depth-2"><a href="#个人评价" data-for="个人评价">个人评价</a></li><li class="depth-1"><a href="#关联阅读" data-for="关联阅读">关联阅读</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li><a href="../../log" class="internal">log</a></li><li><a href="../../论文/llm-based-task-planning-for-service-robots/vlm-规划架构" class="internal">VLM 规划架构</a></li><li><a href="../../论文/llm-based-task-planning-for-service-robots/主动任务认知" class="internal">主动任务认知</a></li><li><a href="../../论文/llm-based-task-planning-for-service-robots/模态中心分类法" class="internal">模态中心分类法</a></li><li><a href="../../论文/llm-based-task-planning-for-service-robots/音频语言模型-alm" class="internal">音频语言模型 ALM</a></li><li><a href="../../论文/大语言模型在机器人任务规划中的应用研究综述/来源" class="internal">来源</a></li><li><a href="../../论文/大语言模型在机器人任务规划中的应用研究综述/论文笔记" class="internal">论文笔记</a></li><li><a href="../../论文/面向居家服务机器人任务规划的具身大模型/来源" class="internal">来源</a></li><li><a href="../../论文/面向居家服务机器人任务规划的具身大模型/论文笔记" class="internal">论文笔记</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

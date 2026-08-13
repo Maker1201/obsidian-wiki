@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>论文笔记</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="论文笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="论文笔记"/><meta name="twitter:description" content="DIAMOND 论文笔记 DIAMOND (DIffusion As a Model Of eNvironment Dreams) — NeurIPS 2024 Spotlight 1."/><meta property="og:description" content="DIAMOND 论文笔记 DIAMOND (DIffusion As a Model Of eNvironment Dreams) — NeurIPS 2024 Spotlight 1."/><meta property="og:image:alt" content="DIAMOND 论文笔记 DIAMOND (DIffusion As a Model Of eNvironment Dreams) — NeurIPS 2024 Spotlight 1."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/论文/diamond/论文笔记"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/论文/diamond/论文笔记"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="DIAMOND 论文笔记 DIAMOND (DIffusion As a Model Of eNvironment Dreams) — NeurIPS 2024 Spotlight 1."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/论文/diamond/论文笔记-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/论文/diamond/论文笔记-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/论文/diamond/论文笔记-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="论文/diamond/论文笔记" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-295" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-295" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/">论文</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/diamond/">DIAMOND</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>论文笔记</a></div></nav><h1 class="article-title">论文笔记</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/world-model" class="internal internal-link tag-link">world-model</a><span class="note-properties-separator">, </span><a href="../../tags/diffusion-model" class="internal internal-link tag-link">diffusion-model</a><span class="note-properties-separator">, </span><a href="../../tags/atari" class="internal internal-link tag-link">atari</a><span class="note-properties-separator">, </span><a href="../../tags/reinforcement-learning" class="internal internal-link tag-link">reinforcement-learning</a><span class="note-properties-separator">, </span><a href="../../tags/neurips-2024" class="internal internal-link tag-link">neurips-2024</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-28T16:00:00.000Z">Jul 29, 2026</time><span>11 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="diamond-论文笔记">DIAMOND 论文笔记<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#diamond-论文笔记" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>DIAMOND (DIffusion As a Model Of eNvironment Dreams) — NeurIPS 2024 Spotlight</p>
+</blockquote>
+<hr/>
+<h2 id="1-解决的问题">1. 解决的问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-解决的问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="研究背景">研究背景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>背景要素</th><th>内容</th></tr></thead><tbody><tr><td><strong>World Models 的承诺</strong></td><td>安全、样本高效地训练 RL 智能体</td></tr><tr><td><strong>现有方法主流</strong></td><td>基于离散潜变量序列建模环境动态 (DreamerV2/V3, IRIS, STORM, TWM)</td></tr><tr><td><strong>扩散模型的崛起</strong></td><td>在图像生成领域成为主导范式，挑战离散 token 方法</td></tr></tbody></table></div>
+<h3 id="核心痛点">核心痛点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心痛点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>问题</th><th>详细说明</th></tr></thead><tbody><tr><td><strong>离散化的信息损失</strong></td><td>压缩为紧凑离散表示可能忽略对 RL 重要的视觉细节</td></tr><tr><td><strong>视觉细节关键性</strong></td><td>在更真实的场景中（如自动驾驶），远处交通灯、行人等小细节可能改变策略</td></tr><tr><td><strong>增加离散 token 的代价</strong></td><td>增加 token 数量可缓解损失，但计算成本显著增加 (Micheli et al., 2023)</td></tr><tr><td><strong>累积误差</strong></td><td>低去噪步数下扩散模型的不稳定性</td></tr></tbody></table></div>
+<h3 id="研究空白">研究空白<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究空白" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>此前无人在世界建模中成功使用扩散模型</li>
+<li>扩散模型的关键特性（易条件化、多模态建模）与世界建模高度契合</li>
+</ul>
+<h3 id="研究目标">研究目标<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>将扩散模型成功应用于世界建模</li>
+<li>分析使扩散适用于世界建模的关键设计选择</li>
+<li>证明改进的视觉细节能提升智能体性能</li>
+<li>在 Atari 100k 上实现世界模型训练智能体的 SOTA</li>
+</ol>
+<hr/>
+<h2 id="2-主要工作">2. 主要工作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-主要工作" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="架构设计概览">架构设计概览<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#架构设计概览" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模块</th><th>设计选择</th><th>说明</th></tr></thead><tbody><tr><td><strong>扩散框架</strong></td><td>EDM (Karras et al., 2022)</td><td>非 DDPM，更稳定，适合低去噪步数</td></tr><tr><td><strong>分数模型</strong></td><td>时间依赖的 score model S_θ(x, τ)</td><td>估计 ∇_x log p^τ(x)</td></tr><tr><td><strong>去噪网络</strong></td><td>U-Net 2D (Ronneberger et al., 2015)</td><td>标准架构，带残差块</td></tr><tr><td><strong>条件化</strong></td><td>帧堆叠 + AdaGN</td><td>L 帧过去观测通道级联，动作通过 AdaGN 注入</td></tr><tr><td><strong>RL 智能体</strong></td><td>Actor-Critic (CNN-LSTM)</td><td>REINFORCE + λ-returns</td></tr><tr><td><strong>奖励/终止</strong></td><td>独立 R_ψ 网络</td><td>CNN-LSTM 处理部分可观测</td></tr></tbody></table></div>
+<h3 id="训练流程-三步骤循环">训练流程 (三步骤循环)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#训练流程-三步骤循环" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>步骤</th><th>操作</th></tr></thead><tbody><tr><td><strong>1. 数据收集</strong></td><td>RL 智能体在真实环境中交互收集数据</td></tr><tr><td><strong>2. 训练世界模型</strong></td><td>在全部已收集数据上训练扩散世界模型</td></tr><tr><td><strong>3. 想象训练</strong></td><td>RL 智能体在世界模型环境中训练 (“in imagination”)</td></tr></tbody></table></div>
+<h3 id="评估指标体系">评估指标体系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#评估指标体系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>指标</th><th>定义</th></tr></thead><tbody><tr><td><strong>HNS (Human Normalized Score)</strong></td><td>(score - random) / (human - random)</td></tr><tr><td><strong>Mean HNS</strong></td><td>所有游戏 HNS 的平均</td></tr><tr><td><strong>IQM (Interquartile Mean)</strong></td><td>去掉最高最低 25% 后的均值</td></tr><tr><td><strong>#Superhuman</strong></td><td>超过人类得分的游戏数量</td></tr></tbody></table></div>
+<hr/>
+<h2 id="3-研究的具体内容">3. 研究的具体内容<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-研究的具体内容" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-强化学习与世界模型-背景">3.1 强化学习与世界模型 (背景)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-强化学习与世界模型-背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>将环境建模为 POMDP (S, A, O, T, R, O, γ)：</p>
+<ul>
+<li>智能体仅能通过图像观测 x_t ∈ O 感知环境</li>
+<li>目标：学习策略 π 最大化期望折扣回报 E_π[Σ γ^t r_t]</li>
+<li>World model 是环境的生成模型：p(s_{t+1}, r_t | s_t, a_t)</li>
+<li>可用于作为模拟环境以样本高效方式训练 RL 智能体</li>
+</ul>
+<h3 id="32-基于分数匹配的扩散模型-背景">3.2 基于分数匹配的扩散模型 (背景)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-基于分数匹配的扩散模型-背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>概念</th><th>公式/说明</th></tr></thead><tbody><tr><td><strong>前向 SDE</strong></td><td>dx = f(x,τ)dτ + g(τ)dw</td></tr><tr><td><strong>反向 SDE</strong></td><td>dx = [f(x,τ) - g(τ)²∇_x log p^τ(x)]dτ + g(τ)d w̄</td></tr><tr><td><strong>分数函数</strong></td><td>∇_x log p^τ(x)，边际分布的对数梯度</td></tr><tr><td><strong>分数匹配</strong></td><td>无需真实分数即可从数据训练 (Hyvärinen, 2005)</td></tr><tr><td><strong>去噪分数匹配</strong></td><td>L2 重建损失 (Vincent, 2011)</td></tr></tbody></table></div>
+<h3 id="33-用于世界建模的扩散">3.3 用于世界建模的扩散<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-用于世界建模的扩散" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>将无条件扩散模型扩展为条件生成模型 p(x_{t+1} | x_{≤t}, a_{≤t})：</p>
+<p><strong>训练损失：</strong></p>
+<pre><code>L(θ) = E[‖D_θ(x_{t+1}^τ, τ, x_{≤t}^0, a_{≤t}) - x_{t+1}^0‖²]
+</code></pre>
+<ul>
+<li>从回放数据采样轨迹片段</li>
+<li>对下一观测施加 τ 级高斯扰动</li>
+<li>条件化于过去观测和动作</li>
+</ul>
+<h3 id="34-方法实用设计选择">3.4 方法：实用设计选择<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-方法实用设计选择" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="341-edm-框架选择">3.4.1 EDM 框架选择<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#341-edm-框架选择" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>EDM 设置</th></tr></thead><tbody><tr><td><strong>扰动核</strong></td><td>p^{0τ}(x_{t+1}^τ</td></tr><tr><td><strong>漂移系数</strong></td><td>f(x,τ) = 0</td></tr><tr><td><strong>扩散系数</strong></td><td>g(τ) = √(2σ̇(τ)σ(τ))</td></tr></tbody></table></div>
+<p><strong>网络预条件化：</strong></p>
+<pre><code>D_θ(x_{t+1}^τ, y_t^τ) = c_skip^τ · x_{t+1}^τ + c_out^τ · F_θ(c_in^τ · x_{t+1}^τ, y_t^τ)
+</code></pre>
+<p>其中 y_t^τ ≔ (c_noise^τ, x_{≤t}^0, a_{≤t}) 包含所有条件变量。</p>
+<p><strong>训练目标的自适应混合：</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>噪声 regime</th><th>c_skip^τ</th><th>训练目标倾向</th></tr></thead><tbody><tr><td>σ(τ) ≫ σ_data</td><td>→ 0</td><td>干净信号 x_{t+1}^0</td></tr><tr><td>σ(τ) → 0</td><td>→ 1</td><td>添加的高斯噪声</td></tr></tbody></table></div>
+<p><strong>直觉理解：</strong></p>
+<ul>
+<li>高噪声时：模型学习预测干净图像</li>
+<li>低噪声时：模型学习预测噪声（避免平凡解）</li>
+</ul>
+<h4 id="342-强化学习在想象中">3.4.2 强化学习在想象中<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#342-强化学习在想象中" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>组件</th><th>方法</th></tr></thead><tbody><tr><td><strong>策略训练</strong></td><td>REINFORCE + value baseline</td></tr><tr><td><strong>价值训练</strong></td><td>Bellman error with λ-returns</td></tr><tr><td><strong>奖励/终止模型</strong></td><td>独立 CNN-LSTM 网络</td></tr><tr><td><strong>训练方式</strong></td><td>完全在想象环境中训练</td></tr></tbody></table></div>
+<p><strong>Algorithm 1 流程：</strong></p>
+<pre><code>循环:
+  1. 用 π_φ 在真实环境收集数据 → 加入回放缓冲
+  2. 在全部数据上训练 D_θ (世界模型)
+  3. 在 D_θ 生成的想象轨迹上训练 π_φ, V_φ
+</code></pre>
+<h3 id="35-csgo-扩展实验">3.5 CS:GO 扩展实验<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#35-csgo-扩展实验" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>设置</th></tr></thead><tbody><tr><td><strong>数据集</strong></td><td>Online dataset: 5.5M 帧 (95 小时) CS:GO Dust II</td></tr><tr><td><strong>训练集</strong></td><td>5M 帧 (87 小时)</td></tr><tr><td><strong>测试集</strong></td><td>0.5M 帧 (8 小时)</td></tr><tr><td><strong>分辨率</strong></td><td>56×30 (世界模型) → 280×150 (上采样)</td></tr><tr><td><strong>模型规模</strong></td><td>381M 参数 (含 51M 上采样器)</td></tr><tr><td><strong>训练时间</strong></td><td>12 days on RTX 4090</td></tr><tr><td><strong>推理速度</strong></td><td>10Hz on RTX 3090</td></tr></tbody></table></div>
+<hr/>
+<h2 id="4-实验结果">4. 实验结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-实验结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="41-atari-100k-基准测试设置">4.1 Atari 100k 基准测试设置<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-atari-100k-基准测试设置" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>值</th></tr></thead><tbody><tr><td><strong>游戏数量</strong></td><td>26</td></tr><tr><td><strong>每游戏交互步数</strong></td><td>100k (~2 小时人类游戏)</td></tr><tr><td><strong>对比</strong></td><td>无约束 Atari agent 通常 50M 步 (500倍差距)</td></tr><tr><td><strong>随机种子</strong></td><td>5</td></tr><tr><td><strong>单运行显存</strong></td><td>~12GB VRAM</td></tr><tr><td><strong>单运行时间</strong></td><td>~2.9 days on RTX 4090</td></tr><tr><td><strong>总计算量</strong></td><td>1.03 GPU years</td></tr></tbody></table></div>
+<h3 id="42-核心结果">4.2 核心结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#42-核心结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>Mean HNS ↑</th><th>IQM ↑</th><th><a href="../.././../tags/superhuman" class="tag-link internal internal-link alias" data-slug="tags/superhuman">superhuman</a> ↑</th></tr></thead><tbody><tr><td>SimPLe</td><td>0.332</td><td>0.130</td><td>1</td></tr><tr><td>TWM</td><td>0.956</td><td>0.459</td><td>8</td></tr><tr><td>IRIS</td><td>1.046</td><td>0.501</td><td>10</td></tr><tr><td>DreamerV3</td><td>1.097</td><td>0.497</td><td>9</td></tr><tr><td>STORM</td><td>1.266</td><td>0.636</td><td>10</td></tr><tr><td><strong>DIAMOND</strong></td><td><strong>1.459</strong></td><td><strong>0.641</strong></td><td><strong>11</strong></td></tr></tbody></table></div>
+<h3 id="43-关键发现">4.3 关键发现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#43-关键发现" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>发现</th><th>说明</th></tr></thead><tbody><tr><td><strong>超越人类</strong></td><td>11 个游戏超过人类玩家</td></tr><tr><td><strong>细节敏感游戏</strong></td><td>Asterix, Breakout, Road Runner 等小细节重要的游戏表现突出</td></tr><tr><td><strong>视觉一致性</strong></td><td>与 IRIS 相比，DIAMOND 生成帧间无不一致（如敌人变奖励）</td></tr><tr><td><strong>计算效率</strong></td><td>仅 3 NFE/帧 vs IRIS 16 NFE/帧</td></tr></tbody></table></div>
+<h3 id="44-分析实验">4.4 分析实验<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#44-分析实验" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="扩散框架选择">扩散框架选择<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#扩散框架选择" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>框架</th><th>低步数稳定性</th><th>累积误差</th></tr></thead><tbody><tr><td>DDPM</td><td>差</td><td>严重，快速漂移出分布</td></tr><tr><td>EDM</td><td>优</td><td>即使 n=1 也稳定</td></tr></tbody></table></div>
+<p><strong>原因：</strong> DDPM 在高噪声时学习恒等函数，导致分数估计差；EDM 在高噪声时学习预测干净图像。</p>
+<h4 id="去噪步数选择">去噪步数选择<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#去噪步数选择" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>步数</th><th>效果</th></tr></thead><tbody><tr><td>n=1</td><td>确定性游戏足够，但多模态场景模糊</td></tr><tr><td>n=3</td><td><strong>最佳平衡</strong>，清晰且高效</td></tr><tr><td>n>3</td><td>质量提升有限</td></tr></tbody></table></div>
+<h4 id="定性比较-vs-iris">定性比较 (vs IRIS)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#定性比较-vs-iris" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>游戏</th><th>IRIS 问题</th><th>DIAMOND 表现</th></tr></thead><tbody><tr><td>Asterix</td><td>敌人↔奖励闪烁</td><td>一致渲染</td></tr><tr><td>Breakout</td><td>砖块/分数不一致</td><td>分数正确更新 (+7)</td></tr><tr><td>Road Runner</td><td>奖励点不一致</td><td>稳定渲染</td></tr></tbody></table></div>
+<h3 id="45-csgo-结果">4.5 CS:GO 结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#45-csgo-结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方面</th><th>结果</th></tr></thead><tbody><tr><td><strong>轨迹稳定性</strong></td><td>数百时间步稳定</td></tr><tr><td><strong>漂移问题</strong></td><td>地图少访问区域更易漂移</td></tr><tr><td><strong>记忆限制</strong></td><td>接近墙壁可能导致忘记当前状态</td></tr><tr><td><strong>泛化问题</strong></td><td>错误允许连续跳跃（训练数据中空中跳跃稀少）</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-最终效果">5. 最终效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-最终效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心结论">核心结论<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心结论" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>结论</th><th>证据</th></tr></thead><tbody><tr><td><strong>扩散模型可作为世界模型</strong></td><td>Atari 100k SOTA 证明</td></tr><tr><td><strong>视觉细节对 RL 重要</strong></td><td>细节建模更好的游戏性能更高</td></tr><tr><td><strong>EDM 优于 DDPM</strong></td><td>低去噪步数下更稳定</td></tr><tr><td><strong>图像空间操作有优势</strong></td><td>可作为独立交互式引擎</td></tr></tbody></table></div>
+<h3 id="局限性">局限性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#局限性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>局限</th><th>说明</th></tr></thead><tbody><tr><td><strong>仅离散控制</strong></td><td>未探索连续控制域</td></tr><tr><td><strong>帧堆叠记忆有限</strong></td><td>缺乏长期记忆机制</td></tr><tr><td><strong>奖励/终止独立</strong></td><td>未整合到扩散模型中</td></tr><tr><td><strong>CS:GO 记忆限制</strong></td><td>模型记忆能力有限</td></tr></tbody></table></div>
+<h3 id="学术贡献">学术贡献<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#学术贡献" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>首创性</strong>：首个成功将扩散模型用于世界建模的 RL 智能体</li>
+<li><strong>深入分析</strong>：系统分析了扩散框架选择、去噪步数等设计因素</li>
+<li><strong>实用性</strong>：展示了世界模型作为独立交互式引擎的潜力</li>
+<li><strong>开源</strong>：代码、智能体、视频、可玩世界模型全部开源</li>
+</ol>
+<h3 id="个人评价">个人评价<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#个人评价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>优点</th><th>可改进方向</th></tr></thead><tbody><tr><td>方法新颖，将扩散模型引入世界建模</td><td>连续控制域验证</td></tr><tr><td>设计选择分析透彻</td><td>长期记忆整合</td></tr><tr><td>视觉保真度显著提升</td><td>奖励/终止整合到扩散模型</td></tr><tr><td>CS:GO 实验展示扩展性</td><td>更大规模 3D 环境</td></tr></tbody></table></div>
+<h3 id="未来方向">未来方向<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#未来方向" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>扩展到连续控制环境</li>
+<li>整合自回归 Transformer 实现长期记忆</li>
+<li>将奖励/终止预测整合到扩散模型中</li>
+<li>结合 search-based 方法和 model-free 技术</li>
+</ol>
+<hr/>
+<h2 id="核心概念">核心概念<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心概念" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../论文/diamond/diffusion-world-model" class="internal internal-link alias" data-slug="论文/diamond/diffusion-world-model">Diffusion World Model</a></li>
+<li><a href="../../atari-100k-benchmark" class="internal internal-link alias" data-slug="atari-100k-benchmark">Atari 100k Benchmark</a></li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-294" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#diamond-论文笔记" data-for="diamond-论文笔记">DIAMOND 论文笔记</a></li><li class="depth-1"><a href="#1-解决的问题" data-for="1-解决的问题">1. 解决的问题</a></li><li class="depth-2"><a href="#研究背景" data-for="研究背景">研究背景</a></li><li class="depth-2"><a href="#核心痛点" data-for="核心痛点">核心痛点</a></li><li class="depth-2"><a href="#研究空白" data-for="研究空白">研究空白</a></li><li class="depth-2"><a href="#研究目标" data-for="研究目标">研究目标</a></li><li class="depth-1"><a href="#2-主要工作" data-for="2-主要工作">2. 主要工作</a></li><li class="depth-2"><a href="#架构设计概览" data-for="架构设计概览">架构设计概览</a></li><li class="depth-2"><a href="#训练流程-三步骤循环" data-for="训练流程-三步骤循环">训练流程 (三步骤循环)</a></li><li class="depth-2"><a href="#评估指标体系" data-for="评估指标体系">评估指标体系</a></li><li class="depth-1"><a href="#3-研究的具体内容" data-for="3-研究的具体内容">3. 研究的具体内容</a></li><li class="depth-2"><a href="#31-强化学习与世界模型-背景" data-for="31-强化学习与世界模型-背景">3.1 强化学习与世界模型 (背景)</a></li><li class="depth-2"><a href="#32-基于分数匹配的扩散模型-背景" data-for="32-基于分数匹配的扩散模型-背景">3.2 基于分数匹配的扩散模型 (背景)</a></li><li class="depth-2"><a href="#33-用于世界建模的扩散" data-for="33-用于世界建模的扩散">3.3 用于世界建模的扩散</a></li><li class="depth-2"><a href="#34-方法实用设计选择" data-for="34-方法实用设计选择">3.4 方法：实用设计选择</a></li><li class="depth-2"><a href="#35-csgo-扩展实验" data-for="35-csgo-扩展实验">3.5 CS:GO 扩展实验</a></li><li class="depth-1"><a href="#4-实验结果" data-for="4-实验结果">4. 实验结果</a></li><li class="depth-2"><a href="#41-atari-100k-基准测试设置" data-for="41-atari-100k-基准测试设置">4.1 Atari 100k 基准测试设置</a></li><li class="depth-2"><a href="#42-核心结果" data-for="42-核心结果">4.2 核心结果</a></li><li class="depth-2"><a href="#43-关键发现" data-for="43-关键发现">4.3 关键发现</a></li><li class="depth-2"><a href="#44-分析实验" data-for="44-分析实验">4.4 分析实验</a></li><li class="depth-2"><a href="#45-csgo-结果" data-for="45-csgo-结果">4.5 CS:GO 结果</a></li><li class="depth-1"><a href="#5-最终效果" data-for="5-最终效果">5. 最终效果</a></li><li class="depth-2"><a href="#核心结论" data-for="核心结论">核心结论</a></li><li class="depth-2"><a href="#局限性" data-for="局限性">局限性</a></li><li class="depth-2"><a href="#学术贡献" data-for="学术贡献">学术贡献</a></li><li class="depth-2"><a href="#个人评价" data-for="个人评价">个人评价</a></li><li class="depth-2"><a href="#未来方向" data-for="未来方向">未来方向</a></li><li class="depth-1"><a href="#核心概念" data-for="核心概念">核心概念</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>SLAM 同步定位与建图</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="SLAM 同步定位与建图"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="SLAM 同步定位与建图"/><meta name="twitter:description" content="SLAM 同步定位与建图 SLAM（Simultaneous Localization and Localization）是机器人在未知环境中同时构建地图并确定自身位置的核心技术。在 ROS 2 生态中，SLAM Toolbox 是官方推荐的 SLAM 解决方案。 SLAM 基础概念 核心问题 SLAM 解决两个相互依赖的问题： 建图（Mapping）：根据传感器数据构建环境地图 定位（Localization）：在已构建/正在构建的地图中确定机器人位姿 这两个问题互为因果——精确建图需要精确位姿，精确定位需要精确地图。 SLAM 分类 类型说明适用场景Online SLAM实时处理，逐步建图..."/><meta property="og:description" content="SLAM 同步定位与建图 SLAM（Simultaneous Localization and Localization）是机器人在未知环境中同时构建地图并确定自身位置的核心技术。在 ROS 2 生态中，SLAM Toolbox 是官方推荐的 SLAM 解决方案。 SLAM 基础概念 核心问题 SLAM 解决两个相互依赖的问题： 建图（Mapping）：根据传感器数据构建环境地图 定位（Localization）：在已构建/正在构建的地图中确定机器人位姿 这两个问题互为因果——精确建图需要精确位姿，精确定位需要精确地图。 SLAM 分类 类型说明适用场景Online SLAM实时处理，逐步建图..."/><meta property="og:image:alt" content="SLAM 同步定位与建图 SLAM（Simultaneous Localization and Localization）是机器人在未知环境中同时构建地图并确定自身位置的核心技术。在 ROS 2 生态中，SLAM Toolbox 是官方推荐的 SLAM 解决方案。 SLAM 基础概念 核心问题 SLAM 解决两个相互依赖的问题： 建图（Mapping）：根据传感器数据构建环境地图 定位（Localization）：在已构建/正在构建的地图中确定机器人位姿 这两个问题互为因果——精确建图需要精确位姿，精确定位需要精确地图。 SLAM 分类 类型说明适用场景Online SLAM实时处理，逐步建图..."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/ros2/概念/slam-同步定位与建图"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/ros2/概念/slam-同步定位与建图"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="SLAM 同步定位与建图 SLAM（Simultaneous Localization and Localization）是机器人在未知环境中同时构建地图并确定自身位置的核心技术。在 ROS 2 生态中，SLAM Toolbox 是官方推荐的 SLAM 解决方案。 SLAM 基础概念 核心问题 SLAM 解决两个相互依赖的问题： 建图（Mapping）：根据传感器数据构建环境地图 定位（Localization）：在已构建/正在构建的地图中确定机器人位姿 这两个问题互为因果——精确建图需要精确位姿，精确定位需要精确地图。 SLAM 分类 类型说明适用场景Online SLAM实时处理，逐步建图..."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/ros2/概念/slam-同步定位与建图-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/ros2/概念/slam-同步定位与建图-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/ros2/概念/slam-同步定位与建图-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="ros2/概念/slam-同步定位与建图" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-45" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-45" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../ros2/">ROS2</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../ros2/概念/">概念</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>SLAM 同步定位与建图</a></div></nav><h1 class="article-title">SLAM 同步定位与建图</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/slam" class="internal internal-link tag-link">slam</a><span class="note-properties-separator">, </span><a href="../../tags/mapping" class="internal internal-link tag-link">mapping</a><span class="note-properties-separator">, </span><a href="../../tags/localization" class="internal internal-link tag-link">localization</a><span class="note-properties-separator">, </span><a href="../../tags/pose-graph" class="internal internal-link tag-link">pose-graph</a><span class="note-properties-separator">, </span><a href="../../tags/scan-matching" class="internal internal-link tag-link">scan-matching</a><span class="note-properties-separator">, </span><a href="../../tags/slam-toolbox" class="internal internal-link tag-link">slam-toolbox</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-28T16:00:00.000Z">Jul 29, 2026</time><span>10 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="slam-同步定位与建图">SLAM 同步定位与建图<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#slam-同步定位与建图" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>SLAM（Simultaneous Localization and Localization）是机器人在<strong>未知环境中同时构建地图并确定自身位置</strong>的核心技术。在 ROS 2 生态中，<strong>SLAM Toolbox</strong> 是官方推荐的 SLAM 解决方案。</p>
+<h2 id="slam-基础概念">SLAM 基础概念<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#slam-基础概念" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心问题">核心问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>SLAM 解决两个相互依赖的问题：</p>
+<ol>
+<li><strong>建图（Mapping）</strong>：根据传感器数据构建环境地图</li>
+<li><strong>定位（Localization）</strong>：在已构建/正在构建的地图中确定机器人位姿</li>
+</ol>
+<p>这两个问题互为因果——精确建图需要精确位姿，精确定位需要精确地图。</p>
+<h3 id="slam-分类">SLAM 分类<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#slam-分类" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>类型</th><th>说明</th><th>适用场景</th></tr></thead><tbody><tr><td><strong>Online SLAM</strong></td><td>实时处理，逐步建图</td><td>导航中实时建图</td></tr><tr><td><strong>Full SLAM</strong></td><td>离线处理，优化完整轨迹</td><td>事后建图优化</td></tr><tr><td><strong>Graph-based SLAM</strong></td><td>基于图优化</td><td>大规模环境</td></tr><tr><td><strong>Filter-based SLAM</strong></td><td>基于粒子滤波</td><td>小规模环境</td></tr></tbody></table></div>
+<h3 id="传感器输入">传感器输入<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#传感器输入" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>传感器</th><th>数据类型</th><th>说明</th></tr></thead><tbody><tr><td><strong>2D 激光雷达</strong></td><td><code>sensor_msgs/LaserScan</code></td><td>最常用，精度高</td></tr><tr><td><strong>3D 激光雷达</strong></td><td><code>sensor_msgs/PointCloud2</code></td><td>3D 建图</td></tr><tr><td><strong>RGB-D 相机</strong></td><td><code>sensor_msgs/Image</code> + <code>CameraInfo</code></td><td>语义建图</td></tr><tr><td><strong>里程计</strong></td><td><code>nav_msgs/Odometry</code></td><td>运动估计</td></tr></tbody></table></div>
+<hr/>
+<h2 id="slam-toolbox">SLAM Toolbox<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#slam-toolbox" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="概述">概述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#概述" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>SLAM Toolbox 是 ROS 2 中<strong>官方支持的 SLAM 库</strong>，由 Steve Macenski 创建和维护。基于高度修改的 <code>open_karto</code> 库。</p>
+<p><strong>引用</strong>：</p>
+<ul>
+<li>Macenski, S., Jambrecic I., “SLAM Toolbox: SLAM for the dynamic world”, Journal of Open Source Software, 6(61), 2783, 2021.</li>
+</ul>
+<h3 id="核心能力">核心能力<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心能力" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td><strong>标准 2D SLAM</strong></td><td>点按式建图，PGM 地图输出</td></tr><tr><td><strong>地图续建</strong></td><td>加载已保存的 pose-graph 继续建图</td></tr><tr><td><strong>LifeLong 建图</strong></td><td>长期运行，动态更新地图</td></tr><tr><td><strong>定位模式</strong></td><td>在已建地图中定位（AMCL 替代方案）</td></tr><tr><td><strong>同步/异步模式</strong></td><td>支持同步和异步建图</td></tr><tr><td><strong>地图合并</strong></td><td>多子地图合并</td></tr><tr><td><strong>多机器人 SLAM</strong></td><td>分布式多机器人建图</td></tr></tbody></table></div>
+<h3 id="性能数据">性能数据<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#性能数据" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>环境规模</th><th>性能</th></tr></thead><tbody><tr><td>~30,000 sq. ft.</td><td>5x+ 实时</td></tr><tr><td>~60,000 sq. ft.</td><td>3x 实时</td></tr><tr><td>最大测试</td><td>200,000 sq. ft.（同步模式）</td></tr></tbody></table></div>
+<hr/>
+<h2 id="算法架构">算法架构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#算法架构" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="同步模式工作流程">同步模式工作流程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#同步模式工作流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>1. 激光扫描回调 → 生成 PosedScan（位姿 + 扫描）
+2. PosedScan 队列 → 构建 Pose Graph
+3. 扫描匹配 → 优化里程计位姿
+4. 回环检测 → 触发 Pose Graph 优化
+5. 地图构建 → 根据优化后的位姿生成 Occupancy Grid
+</code></pre>
+<h3 id="pose-graph-优化">Pose Graph 优化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pose-graph-优化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>SLAM Toolbox 使用<strong>图优化</strong>方法：</p>
+<ul>
+<li><strong>节点（Node）</strong>：每个扫描位姿</li>
+<li><strong>边（Edge）</strong>：位姿之间的约束（里程计 + 扫描匹配）</li>
+<li><strong>回环（Loop Closure）</strong>：检测到访问过的位置时添加约束</li>
+<li><strong>优化器</strong>：最小化所有约束的误差</li>
+</ul>
+<h3 id="优化器插件">优化器插件<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#优化器插件" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>优化器</th><th>说明</th><th>推荐</th></tr></thead><tbody><tr><td><strong>Ceres</strong></td><td>Google Ceres Solver</td><td>默认推荐</td></tr><tr><td><strong>G2O</strong></td><td>通用图优化</td><td>代码存在但不编译</td></tr><tr><td><strong>SPA</strong></td><td>Sparse Pose Adjustment</td><td>代码存在但不编译</td></tr><tr><td><strong>GTSAM</strong></td><td>因子图优化</td><td>代码存在但不编译</td></tr></tbody></table></div>
+<h3 id="ceres-推荐配置">Ceres 推荐配置<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ceres-推荐配置" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light github-dark"><code data-language="yaml" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">solver_plugin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;solver_plugins::CeresSolver&quot;</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">ceres_linear_solver</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;SPARSE_NORMAL_CHOLESKY&quot;</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">ceres_preconditioner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;SCHUR_JACOBI&quot;</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">ceres_trust_strategy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;LEVENBERG_MARQUARDT&quot;</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">ceres_loss_function</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;None&quot;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">           # 好里程计用 None，打滑用 HuberLoss</span></span></code></pre></figure>
+<hr/>
+<h2 id="运行模式">运行模式<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#运行模式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="mapping-模式建图模式">Mapping 模式（建图模式）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mapping-模式建图模式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>默认模式，实时构建地图：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light github-dark"><code data-language="yaml" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">slam_toolbox</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">  ros__parameters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    mode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">mapping</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">                    # 建图模式</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    map_update_interval</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">1.0</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">         # 地图更新间隔（秒）</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    resolution</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">0.05</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">                 # 地图分辨率（m/cell）</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    max_laser_range</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">20.0</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">            # 激光最大范围</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    minimum_time_interval</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">0.5</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">       # 最小扫描间隔</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    transform_publish_period</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">0.02</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">   # TF 发布周期</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    scan_queue_size</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">1</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">               # 异步模式设为 1</span></span></code></pre></figure>
+<h3 id="localization-模式定位模式">Localization 模式（定位模式）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#localization-模式定位模式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>在已建地图中定位，可作为 AMCL 的替代：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light github-dark"><code data-language="yaml" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">slam_toolbox</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">  ros__parameters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    mode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">localization</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">                # 定位模式</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    map_file_name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">/path/to/posegraph</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"> # 已保存的 pose-graph</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    enable_interactive_mode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">False</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">    # 定位模式禁用交互</span></span></code></pre></figure>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>不需要 <code>.pgm</code> 地图文件</li>
+<li>使用滚动窗口扫描缓冲区</li>
+<li>支持 <code>/initialpose</code> 重定位（兼容 RVIZ 2D Pose Estimation）</li>
+<li>需要高质量里程计</li>
+</ul>
+<h3 id="lifelong-模式终身建图">LifeLong 模式（终身建图）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lifelong-模式终身建图" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>长期运行，动态更新地图：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="yaml" data-theme="github-light github-dark"><code data-language="yaml" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">slam_toolbox</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">  ros__parameters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">:</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    mode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">mapping</span></span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">    # LifeLong 特定参数</span></span>
+<span data-line><span style="--shiki-light:#22863A;--shiki-dark:#85E89D;" data-token-type="tag">    experimental</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">True</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">               # 启用实验性功能</span></span></code></pre></figure>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>支持添加和删除节点以限制计算量</li>
+<li>适合大规模长期运行</li>
+<li>支持云分布式建图</li>
+</ul>
+<hr/>
+<h2 id="配置参数详解">配置参数详解<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#配置参数详解" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="基础参数">基础参数<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基础参数" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>mode</code></td><td>string</td><td>mapping</td><td>mapping / localization</td></tr><tr><td><code>odom_frame</code></td><td>string</td><td>odom</td><td>里程计坐标系</td></tr><tr><td><code>map_frame</code></td><td>string</td><td>map</td><td>地图坐标系</td></tr><tr><td><code>base_frame</code></td><td>string</td><td>base_link</td><td>机器人基坐标系</td></tr><tr><td><code>scan_topic</code></td><td>string</td><td>/scan</td><td>激光扫描话题（绝对路径）</td></tr><tr><td><code>resolution</code></td><td>double</td><td>0.05</td><td>地图分辨率（m/cell）</td></tr><tr><td><code>min_laser_range</code></td><td>double</td><td>0.0</td><td>激光最小范围</td></tr><tr><td><code>max_laser_range</code></td><td>double</td><td>20.0</td><td>激光最大范围</td></tr><tr><td><code>map_update_interval</code></td><td>double</td><td>1.0</td><td>地图更新间隔（秒）</td></tr><tr><td><code>transform_publish_period</code></td><td>double</td><td>0.02</td><td>map→odom TF 发布周期</td></tr><tr><td><code>scan_queue_size</code></td><td>int</td><td>1</td><td>扫描队列大小（异步=1）</td></tr><tr><td><code>minimum_time_interval</code></td><td>double</td><td>0.5</td><td>最小扫描时间间隔</td></tr><tr><td><code>minimum_travel_distance</code></td><td>double</td><td>0.5</td><td>最小移动距离才添加新扫描</td></tr><tr><td><code>minimum_travel_heading</code></td><td>double</td><td>0.5</td><td>最小转向角度才添加新扫描</td></tr><tr><td><code>debug_logging</code></td><td>bool</td><td>False</td><td>调试日志</td></tr><tr><td><code>throttle_scans</code></td><td>int</td><td>1</td><td>扫描节流（同步模式）</td></tr><tr><td><code>use_map_saver</code></td><td>bool</td><td>True</td><td>自动保存地图</td></tr><tr><td><code>map_start_at_dock</code></td><td>bool</td><td>False</td><td>从充电桩位置开始</td></tr><tr><td><code>enable_interactive_mode</code></td><td>bool</td><td>False</td><td>交互模式（RVIZ 操作）</td></tr></tbody></table></div>
+<h3 id="扫描匹配参数">扫描匹配参数<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#扫描匹配参数" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>说明</th><th>典型值</th></tr></thead><tbody><tr><td><code>use_scan_matching</code></td><td>启用扫描匹配</td><td>True</td></tr><tr><td><code>use_scan_barycenter</code></td><td>使用重心代替扫描位姿</td><td>True</td></tr><tr><td><code>scan_buffer_size</code></td><td>扫描缓冲区大小</td><td>10</td></tr><tr><td><code>link_match_minimum_response_fine</code></td><td>精细链接匹配阈值</td><td>0.1</td></tr><tr><td><code>link_scan_maximum_distance</code></td><td>最大链接距离</td><td>10.0</td></tr><tr><td><code>loop_search_maximum_distance</code></td><td>回环搜索最大距离</td><td>4.0</td></tr><tr><td><code>do_loop_closing</code></td><td>启用回环检测</td><td>True</td></tr><tr><td><code>loop_match_minimum_chain_size</code></td><td>回环最小链长度</td><td>10</td></tr><tr><td><code>loop_match_maximum_variance_coarse</code></td><td>粗搜索最大方差</td><td>0.4</td></tr><tr><td><code>loop_match_minimum_response_coarse</code></td><td>粗搜索最小响应</td><td>0.7</td></tr><tr><td><code>loop_match_minimum_response_fine</code></td><td>精细搜索最小响应</td><td>0.5</td></tr></tbody></table></div>
+<h3 id="回环搜索参数">回环搜索参数<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#回环搜索参数" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>correlation_search_space_dimension</code></td><td>相关搜索空间维度</td></tr><tr><td><code>correlation_search_space_resolution</code></td><td>相关搜索空间分辨率</td></tr><tr><td><code>correlation_search_space_smear_deviation</code></td><td>多模态涂抹偏差</td></tr><tr><td><code>loop_search_space_dimension</code></td><td>回环搜索空间维度</td></tr><tr><td><code>loop_search_space_resolution</code></td><td>回环搜索空间分辨率</td></tr><tr><td><code>loop_search_space_smear_deviation</code></td><td>回环涂抹偏差</td></tr><tr><td><code>distance_variance_penalty</code></td><td>距离方差惩罚</td></tr><tr><td><code>angle_variance_penalty</code></td><td>角度方差惩罚</td></tr><tr><td><code>fine_search_angle_offset</code></td><td>精细角度搜索偏移</td></tr><tr><td><code>coarse_search_angle_offset</code></td><td>粗角度搜索偏移</td></tr><tr><td><code>coarse_angle_resolution</code></td><td>粗角度分辨率</td></tr><tr><td><code>minimum_angle_penalty</code></td><td>最小角度惩罚</td></tr><tr><td><code>minimum_distance_penalty</code></td><td>最小距离惩罚</td></tr><tr><td><code>use_response_expansion</code></td><td>自动扩展搜索网格</td></tr></tbody></table></div>
+<hr/>
+<h2 id="话题与服务">话题与服务<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#话题与服务" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="订阅话题">订阅话题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#订阅话题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>话题</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>/scan</code></td><td><code>sensor_msgs/LaserScan</code></td><td>激光扫描数据</td></tr><tr><td><code>tf</code></td><td>-</td><td>odom→base_link 变换</td></tr></tbody></table></div>
+<h3 id="发布话题">发布话题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#发布话题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>话题</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>/map</code></td><td><code>nav_msgs/OccupancyGrid</code></td><td>占据栅格地图</td></tr><tr><td><code>/pose</code></td><td><code>geometry_msgs/PoseWithCovarianceStamped</code></td><td>机器人在地图中的位姿</td></tr><tr><td><code>/slam_toolbox/pose_graph</code></td><td><code>slam_toolbox/PoseGraph</code></td><td>完整 pose graph</td></tr><tr><td><code>/slam_toolbox/new_node_event</code></td><td><code>slam_toolbox/NewNodeEvent</code></td><td>新节点事件</td></tr><tr><td><code>/slam_toolbox/loop_closure_event</code></td><td><code>slam_toolbox/LoopClosureEvent</code></td><td>回环事件</td></tr></tbody></table></div>
+<h3 id="服务">服务<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#服务" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>服务</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>/slam_toolbox/save_map</code></td><td><code>slam_toolbox/SaveMap</code></td><td>保存地图图像</td></tr><tr><td><code>/slam_toolbox/serialize_map</code></td><td><code>slam_toolbox/SerializePoseGraph</code></td><td>序列化 pose graph</td></tr><tr><td><code>/slam_toolbox/deserialize_map</code></td><td><code>slam_toolbox/DeserializePoseGraph</code></td><td>反序列化 pose graph</td></tr><tr><td><code>/slam_toolbox/dynamic_map</code></td><td><code>nav_msgs/OccupancyGrid</code></td><td>请求当前地图</td></tr><tr><td><code>/slam_toolbox/manual_loop_closure</code></td><td><code>slam_toolbox/LoopClosure</code></td><td>手动回环闭合</td></tr><tr><td><code>/slam_toolbox/clear_changes</code></td><td><code>slam_toolbox/Clear</code></td><td>清除手动修改</td></tr><tr><td><code>/slam_toolbox/pause_new_measurements</code></td><td><code>slam_toolbox/Pause</code></td><td>暂停新扫描处理</td></tr><tr><td><code>/slam_toolbox/toggle_interactive_mode</code></td><td><code>slam_toolbox/ToggleInteractive</code></td><td>切换交互模式</td></tr><tr><td><code>/slam_toolbox/reset</code></td><td><code>slam_toolbox/Reset</code></td><td>重置地图</td></tr></tbody></table></div>
+<hr/>
+<h2 id="启动与使用">启动与使用<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#启动与使用" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="安装">安装<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#安装" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 通过 apt 安装</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> apt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> ros-jazzy-slam-toolbox</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 或通过 rosdep</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">rosdep</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> -q</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> -y</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> -r</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> --from-paths</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> src</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> --ignore-src</span></span></code></pre></figure>
+<h3 id="启动-slam">启动 SLAM<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#启动-slam" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 同步模式</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> slam_toolbox</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> online_sync_launch.py</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 异步模式</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> slam_toolbox</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> online_async_launch.py</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 定位模式</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> slam_toolbox</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> localization_slam_launch.py</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">  posegraph_file_path:=/path/to/posegraph</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">  map_file_name:=/path/to/map.yaml</span></span></code></pre></figure>
+<h3 id="保存地图">保存地图<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#保存地图" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 通过服务调用</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> service</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> call</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> /slam_toolbox/save_map</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> slam_toolbox/srv/SaveMap</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &quot;{name: '/tmp/my_map'}&quot;</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 通过命令行</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> nav2_map_server</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> map_saver_cli</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> -f</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> /tmp/my_map</span></span></code></pre></figure>
+<h3 id="与-nav2-集成">与 Nav2 集成<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#与-nav2-集成" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 启动机器人</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> turtlebot3_bringup</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> robot.launch.py</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 启动 Nav2（使用 SLAM 作为定位源）</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> nav2_bringup</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> bringup_launch.py</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">  map:=/tmp/my_map.yaml</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="string"> \</span></span>
+<span data-line><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">  params_file:=/path/to/nav2_params.yaml</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># 启动 SLAM Toolbox</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> launch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> slam_toolbox</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> online_sync_launch.py</span></span></code></pre></figure>
+<hr/>
+<h2 id="rviz-交互工具">RVIZ 交互工具<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#rviz-交互工具" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>SLAM Toolbox 提供 RVIZ 插件，支持：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>工具</th><th>功能</th></tr></thead><tbody><tr><td><strong>手动回环闭合</strong></td><td>在 RVIZ 中手动指定回环</td></tr><tr><td><strong>交互模式</strong></td><td>拖动节点调整 pose graph</td></tr><tr><td><strong>暂停/恢复</strong></td><td>暂停新扫描处理</td></tr><tr><td><strong>序列化/反序列化</strong></td><td>保存/加载 pose graph</td></tr><tr><td><strong>2D Pose Estimation</strong></td><td>定位模式下的重定位</td></tr><tr><td><strong>地图合并</strong></td><td>加载多个子地图并合并</td></tr></tbody></table></div>
+<hr/>
+<h2 id="多机器人-slam">多机器人 SLAM<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#多机器人-slam" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>SLAM Toolbox 支持分布式多机器人建图：</p>
+<ul>
+<li>每个机器人运行独立的 SLAM Toolbox 实例</li>
+<li>通过唯一命名空间隔离</li>
+<li>交换局部扫描以对齐 peer pose graph</li>
+<li>在共享全局坐标系下合并地图</li>
+</ul>
+<hr/>
+<h2 id="调优建议">调优建议<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#调优建议" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>问题</th><th>调优方法</th></tr></thead><tbody><tr><td>回环检测失败</td><td>增大 <code>loop_search_maximum_distance</code>，降低 <code>loop_match_minimum_response_coarse</code></td></tr><tr><td>地图漂移</td><td>提高里程计质量，减小 <code>minimum_travel_distance</code></td></tr><tr><td>计算过载</td><td>增大 <code>minimum_time_interval</code>，启用 <code>throttle_scans</code></td></tr><tr><td>定位抖动</td><td>增大 <code>scan_buffer_size</code>，使用 <code>HuberLoss</code></td></tr><tr><td>地图不清晰</td><td>调整 <code>min/max_laser_range</code>，减小 <code>resolution</code></td></tr></tbody></table></div>
+<hr/>
+<h2 id="相关概念">相关概念<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#相关概念" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../ros2/概念/nav2-导航栈架构" class="internal internal-link alias" data-slug="ros2/概念/nav2-导航栈架构">Nav2 导航栈架构</a> - SLAM 在导航系统中的角色</li>
+<li><a href="../../ros2/概念/amcl-自适应蒙特卡洛定位" class="internal internal-link alias" data-slug="ros2/概念/amcl-自适应蒙特卡洛定位">AMCL 自适应蒙特卡洛定位</a> - 已知地图下的定位方案</li>
+<li><a href="../../ros2/概念/nav2-costmap-代价地图" class="internal internal-link alias" data-slug="ros2/概念/nav2-costmap-代价地图">Nav2 Costmap 代价地图</a> - SLAM 生成的地图用于 costmap</li>
+<li><a href="../../ros2/概念/nav2-路径规划器" class="internal internal-link alias" data-slug="ros2/概念/nav2-路径规划器">Nav2 路径规划器</a> - 使用 SLAM 构建的地图进行规划</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-45" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#slam-同步定位与建图" data-for="slam-同步定位与建图">SLAM 同步定位与建图</a></li><li class="depth-1"><a href="#slam-基础概念" data-for="slam-基础概念">SLAM 基础概念</a></li><li class="depth-2"><a href="#核心问题" data-for="核心问题">核心问题</a></li><li class="depth-2"><a href="#slam-分类" data-for="slam-分类">SLAM 分类</a></li><li class="depth-2"><a href="#传感器输入" data-for="传感器输入">传感器输入</a></li><li class="depth-1"><a href="#slam-toolbox" data-for="slam-toolbox">SLAM Toolbox</a></li><li class="depth-2"><a href="#概述" data-for="概述">概述</a></li><li class="depth-2"><a href="#核心能力" data-for="核心能力">核心能力</a></li><li class="depth-2"><a href="#性能数据" data-for="性能数据">性能数据</a></li><li class="depth-1"><a href="#算法架构" data-for="算法架构">算法架构</a></li><li class="depth-2"><a href="#同步模式工作流程" data-for="同步模式工作流程">同步模式工作流程</a></li><li class="depth-2"><a href="#pose-graph-优化" data-for="pose-graph-优化">Pose Graph 优化</a></li><li class="depth-2"><a href="#优化器插件" data-for="优化器插件">优化器插件</a></li><li class="depth-2"><a href="#ceres-推荐配置" data-for="ceres-推荐配置">Ceres 推荐配置</a></li><li class="depth-1"><a href="#运行模式" data-for="运行模式">运行模式</a></li><li class="depth-2"><a href="#mapping-模式建图模式" data-for="mapping-模式建图模式">Mapping 模式（建图模式）</a></li><li class="depth-2"><a href="#localization-模式定位模式" data-for="localization-模式定位模式">Localization 模式（定位模式）</a></li><li class="depth-2"><a href="#lifelong-模式终身建图" data-for="lifelong-模式终身建图">LifeLong 模式（终身建图）</a></li><li class="depth-1"><a href="#配置参数详解" data-for="配置参数详解">配置参数详解</a></li><li class="depth-2"><a href="#基础参数" data-for="基础参数">基础参数</a></li><li class="depth-2"><a href="#扫描匹配参数" data-for="扫描匹配参数">扫描匹配参数</a></li><li class="depth-2"><a href="#回环搜索参数" data-for="回环搜索参数">回环搜索参数</a></li><li class="depth-1"><a href="#话题与服务" data-for="话题与服务">话题与服务</a></li><li class="depth-2"><a href="#订阅话题" data-for="订阅话题">订阅话题</a></li><li class="depth-2"><a href="#发布话题" data-for="发布话题">发布话题</a></li><li class="depth-2"><a href="#服务" data-for="服务">服务</a></li><li class="depth-1"><a href="#启动与使用" data-for="启动与使用">启动与使用</a></li><li class="depth-2"><a href="#安装" data-for="安装">安装</a></li><li class="depth-2"><a href="#启动-slam" data-for="启动-slam">启动 SLAM</a></li><li class="depth-2"><a href="#保存地图" data-for="保存地图">保存地图</a></li><li class="depth-2"><a href="#与-nav2-集成" data-for="与-nav2-集成">与 Nav2 集成</a></li><li class="depth-1"><a href="#rviz-交互工具" data-for="rviz-交互工具">RVIZ 交互工具</a></li><li class="depth-1"><a href="#多机器人-slam" data-for="多机器人-slam">多机器人 SLAM</a></li><li class="depth-1"><a href="#调优建议" data-for="调优建议">调优建议</a></li><li class="depth-1"><a href="#相关概念" data-for="相关概念">相关概念</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../ros2/教程/nav2-导航实战教程" class="internal">Nav2 导航实战教程</a></li><li><a href="../../ros2/概念/amcl-自适应蒙特卡洛定位" class="internal">AMCL 自适应蒙特卡洛定位</a></li><li><a href="../../ros2/概念/nav2-costmap-代价地图" class="internal">Nav2 Costmap 代价地图</a></li><li><a href="../../ros2/概念/nav2-导航栈架构" class="internal">Nav2 导航栈架构</a></li><li><a href="../../ros2/概念/nav2-路径规划器" class="internal">Nav2 路径规划器</a></li><li><a href="../../" class="internal">index</a></li><li><a href="../../log" class="internal">log</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

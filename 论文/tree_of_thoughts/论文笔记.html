@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>论文笔记</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="论文笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="论文笔记"/><meta name="twitter:description" content="Tree of Thoughts 论文笔记 论文精读笔记：五章节结构化笔记 一、解决的问题 研究背景 语言模型（GPT、PaLM 等）被越来越广泛地用于通用问题求解 但底层推理机制仍是** token 级、左到右的自回归生成** 这种简单机制在需要探索、前瞻、初始决策关键的任务上表现不足 核心痛点 问题说明缺乏探索现有方法（CoT）不探索同一推理步骤的不同延续路径缺乏规划不进行前瞻或回溯来评估不同选项缺乏全局决策无法在发现死路时回到之前的节点尝试其他分支 研究空白 传统 AI（Newell &amp; Simon）将问题求解视为树状搜索，但缺乏与现代 LLM 的结合 现有 LLM 推理方法（I..."/><meta property="og:description" content="Tree of Thoughts 论文笔记 论文精读笔记：五章节结构化笔记 一、解决的问题 研究背景 语言模型（GPT、PaLM 等）被越来越广泛地用于通用问题求解 但底层推理机制仍是** token 级、左到右的自回归生成** 这种简单机制在需要探索、前瞻、初始决策关键的任务上表现不足 核心痛点 问题说明缺乏探索现有方法（CoT）不探索同一推理步骤的不同延续路径缺乏规划不进行前瞻或回溯来评估不同选项缺乏全局决策无法在发现死路时回到之前的节点尝试其他分支 研究空白 传统 AI（Newell &amp; Simon）将问题求解视为树状搜索，但缺乏与现代 LLM 的结合 现有 LLM 推理方法（I..."/><meta property="og:image:alt" content="Tree of Thoughts 论文笔记 论文精读笔记：五章节结构化笔记 一、解决的问题 研究背景 语言模型（GPT、PaLM 等）被越来越广泛地用于通用问题求解 但底层推理机制仍是** token 级、左到右的自回归生成** 这种简单机制在需要探索、前瞻、初始决策关键的任务上表现不足 核心痛点 问题说明缺乏探索现有方法（CoT）不探索同一推理步骤的不同延续路径缺乏规划不进行前瞻或回溯来评估不同选项缺乏全局决策无法在发现死路时回到之前的节点尝试其他分支 研究空白 传统 AI（Newell &amp; Simon）将问题求解视为树状搜索，但缺乏与现代 LLM 的结合 现有 LLM 推理方法（I..."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/论文/tree_of_thoughts/论文笔记"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/论文/tree_of_thoughts/论文笔记"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Tree of Thoughts 论文笔记 论文精读笔记：五章节结构化笔记 一、解决的问题 研究背景 语言模型（GPT、PaLM 等）被越来越广泛地用于通用问题求解 但底层推理机制仍是** token 级、左到右的自回归生成** 这种简单机制在需要探索、前瞻、初始决策关键的任务上表现不足 核心痛点 问题说明缺乏探索现有方法（CoT）不探索同一推理步骤的不同延续路径缺乏规划不进行前瞻或回溯来评估不同选项缺乏全局决策无法在发现死路时回到之前的节点尝试其他分支 研究空白 传统 AI（Newell &amp; Simon）将问题求解视为树状搜索，但缺乏与现代 LLM 的结合 现有 LLM 推理方法（I..."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/论文/tree_of_thoughts/论文笔记-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/论文/tree_of_thoughts/论文笔记-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/论文/tree_of_thoughts/论文笔记-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="论文/tree_of_thoughts/论文笔记" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-636" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-636" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/">论文</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../论文/tree_of_thoughts/">Tree_of_Thoughts</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>论文笔记</a></div></nav><h1 class="article-title">论文笔记</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/tree-of-thoughts" class="internal internal-link tag-link">tree-of-thoughts</a><span class="note-properties-separator">, </span><a href="../../tags/llm-reasoning" class="internal internal-link tag-link">llm-reasoning</a><span class="note-properties-separator">, </span><a href="../../tags/problem-solving" class="internal internal-link tag-link">problem-solving</a><span class="note-properties-separator">, </span><a href="../../tags/search" class="internal internal-link tag-link">search</a><span class="note-properties-separator">, </span><a href="../../tags/planning" class="internal internal-link tag-link">planning</a><span class="note-properties-separator">, </span><a href="../../tags/prompting" class="internal internal-link tag-link">prompting</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-27T16:00:00.000Z">Jul 28, 2026</time><span>9 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="tree-of-thoughts-论文笔记">Tree of Thoughts 论文笔记<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#tree-of-thoughts-论文笔记" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>论文精读笔记：五章节结构化笔记</p>
+</blockquote>
+<h2 id="一解决的问题">一、解决的问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一解决的问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="研究背景">研究背景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究背景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>语言模型（GPT、PaLM 等）被越来越广泛地用于通用问题求解</li>
+<li>但底层推理机制仍是** token 级、左到右的自回归生成**</li>
+<li>这种简单机制在需要<strong>探索、前瞻、初始决策关键</strong>的任务上表现不足</li>
+</ul>
+<h3 id="核心痛点">核心痛点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心痛点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>问题</th><th>说明</th></tr></thead><tbody><tr><td><strong>缺乏探索</strong></td><td>现有方法（CoT）不探索同一推理步骤的不同延续路径</td></tr><tr><td><strong>缺乏规划</strong></td><td>不进行前瞻或回溯来评估不同选项</td></tr><tr><td><strong>缺乏全局决策</strong></td><td>无法在发现死路时回到之前的节点尝试其他分支</td></tr></tbody></table></div>
+<h3 id="研究空白">研究空白<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究空白" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>传统 AI（Newell &amp; Simon）将问题求解视为<strong>树状搜索</strong>，但缺乏与现代 LLM 的结合</li>
+<li>现有 LLM 推理方法（IO、CoT、CoT-SC）都是<strong>有限深度/宽度的特例</strong></li>
+</ul>
+<h3 id="研究目标">研究目标<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#研究目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>设计一个允许 LLM 在”思维”单元上进行<strong>树状搜索</strong>的通用框架，实现：</p>
+<ol>
+<li>在中间步骤探索多条推理路径</li>
+<li>通过前瞻和回溯进行全局决策</li>
+<li>无需额外训练，仅用预训练 LM</li>
+</ol>
+<h2 id="二主要工作">二、主要工作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二主要工作" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="架构设计">架构设计<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#架构设计" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>ToT 框架将任何问题建模为树搜索：</p>
+<ul>
+<li><strong>节点</strong>：状态 s = [x, z_{1…i}]（输入 + 迄今思维序列）</li>
+<li><strong>分支</strong>：从当前状态生成的候选下一步思维</li>
+<li><strong>叶子</strong>：最终输出</li>
+</ul>
+<h3 id="方法概述">方法概述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#方法概述" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>组件</th><th>功能</th><th>两种策略</th></tr></thead><tbody><tr><td><strong>思维分解</strong></td><td>定义中间步骤的粒度</td><td>按问题特性定制</td></tr><tr><td><strong>思维生成器 G</strong></td><td>生成 k 个候选思维</td><td>(a) i.i.d. 采样 (b) 顺序提议</td></tr><tr><td><strong>状态评估器 V</strong></td><td>评估状态向目标推进程度</td><td>(a) 独立估值 (b) 跨状态投票</td></tr><tr><td><strong>搜索算法</strong></td><td>决定探索顺序</td><td>BFS / DFS</td></tr></tbody></table></div>
+<h3 id="评估指标体系">评估指标体系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#评估指标体系" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>任务</th><th>评估指标</th></tr></thead><tbody><tr><td>Game of 24</td><td>成功率（100 个游戏的百分比）</td></tr><tr><td>Creative Writing</td><td>GPT-4 连贯性评分（1-10）+ 人类偏好对比</td></tr><tr><td>Mini Crosswords</td><td>字母/单词/游戏三级成功率</td></tr></tbody></table></div>
+<h2 id="三研究的具体内容">三、研究的具体内容<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三研究的具体内容" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-问题形式化">3.1 问题形式化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-问题形式化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>ToT 将问题求解形式化为四元组：</p>
+<ul>
+<li><strong>思维分解</strong>：定义中间步骤粒度</li>
+<li><strong>思维生成</strong>：G(p_θ, s, k) → k 个候选思维</li>
+<li><strong>状态评估</strong>：V(p_θ, S) → 各状态的启发值</li>
+<li><strong>搜索算法</strong>：BFS / DFS 等</li>
+</ul>
+<h3 id="32-知识表示">3.2 知识表示<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-知识表示" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>知识表示</th><th>决策方式</th></tr></thead><tbody><tr><td>IO Prompting</td><td>直接输入→输出</td><td>单次采样</td></tr><tr><td>CoT</td><td>输入→思维链→输出</td><td>顺序采样</td></tr><tr><td>CoT-SC</td><td>多条独立思维链</td><td>多数投票</td></tr><tr><td><strong>ToT</strong></td><td>树状多路径思维</td><td><strong>启发式搜索</strong></td></tr></tbody></table></div>
+<h3 id="33-各方法模块的详细工作机制">3.3 各方法/模块的详细工作机制<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-各方法模块的详细工作机制" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="思维生成器thought-generator">思维生成器（Thought Generator）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#思维生成器thought-generator" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>策略 (a)：i.i.d. 采样</strong></p>
+<ul>
+<li>适用于思维空间丰富的任务（如创意写作段落）</li>
+<li>从 CoT prompt 独立采样 k 个思维</li>
+<li id="{cot}(z_{i+1}|s)">公式：z^(j) ~ p_θ</li>
+</ul>
+<p><strong>策略 (b)：顺序提议</strong></p>
+<ul>
+<li>适用于思维空间受限的任务（如填字游戏单词）</li>
+<li>用 propose prompt 一次性提议 k 个不同思维</li>
+<li>避免同一上下文中的重复</li>
+</ul>
+<h4 id="状态评估器state-evaluator">状态评估器（State Evaluator）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#状态评估器state-evaluator" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>策略 (a)：独立估值</strong></p>
+<ul>
+<li>对每个状态独立评估，生成标量值或分类</li>
+<li>使用前瞻模拟 + 常识推理</li>
+<li>例如：“5, 5, 14 能到 24 吗？” → sure/maybe/impossible</li>
+</ul>
+<p><strong>策略 (b）：跨状态投票</strong></p>
+<ul>
+<li>难以直接估值时，比较不同状态投票选出最优</li>
+<li>类似”逐步自一致性”：将”探索哪个状态”建模为多选题</li>
+<li>例如：创意写作中比较 5 个计划</li>
+</ul>
+<h4 id="搜索算法">搜索算法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#搜索算法" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>BFS（Algorithm 1）</strong></p>
+<ul>
+<li>每步保留 b 个最有希望的状态</li>
+<li>适用于深度有限、可早期剪枝的任务</li>
+<li>Game of 24（T≤3, b≤5）、Creative Writing（b=1）</li>
+</ul>
+<p><strong>DFS（Algorithm 2）</strong></p>
+<ul>
+<li>优先探索最有希望的分支</li>
+<li>当状态被判定不可解时剪枝回溯</li>
+<li>Mini Crosswords（需要尝试-回溯-尝试）</li>
+</ul>
+<h3 id="34-算法伪代码">3.4 算法伪代码<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-算法伪代码" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Algorithm 1: ToT-BFS</strong></p>
+<pre><code>S_0 ← {x}
+for t = 1,...,T do
+    S'_t ← {[s,z] | s ∈ S_{t-1}, z_t ∈ G(p_θ, s, k)}
+    V_t ← V(p_θ, S'_t)
+    S_t ← argmax_{S⊂S'_t, |S|=b} Σ_{s∈S} V_t(s)
+end for
+return G(p_θ, argmax_{s∈S_T} V_T(s), 1)
+</code></pre>
+<p><strong>Algorithm 2: ToT-DFS</strong></p>
+<pre><code>DFS(s, t):
+    if t > T: record output G(p_θ, s, 1)
+    for s' ∈ G(p_θ, s, k) (sorted):  ▷ sorted candidates
+        if V(p_θ,{s'})(s) > v_thres:  ▷ pruning
+            DFS(s', t+1)
+</code></pre>
+<h2 id="四实验结果">四、实验结果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四实验结果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="41-game-of-24table-2">4.1 Game of 24（Table 2）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-game-of-24table-2" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>成功率</th></tr></thead><tbody><tr><td>IO Prompting</td><td>7.3%</td></tr><tr><td>CoT</td><td>4.0%</td></tr><tr><td>CoT-SC (100 samples)</td><td>9.0%</td></tr><tr><td><strong>ToT (b=1)</strong></td><td><strong>45%</strong></td></tr><tr><td><strong>ToT (b=5)</strong></td><td><strong>74%</strong></td></tr><tr><td>CoT Best of 100</td><td>49%</td></tr></tbody></table></div>
+<p><strong>关键发现</strong>：</p>
+<ul>
+<li>ToT b=5 (74%) > CoT Best of 100 (49%)</li>
+<li>约 60% 的 CoT 样本在第一步就失败</li>
+<li>GPT-4 生成 + GPT-3.5 评估 = 64%（瓶颈在生成）</li>
+<li>GPT-3.5 生成 + GPT-4 评估 = 31%</li>
+</ul>
+<h3 id="42-creative-writingfigure-5">4.2 Creative Writing（Figure 5）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#42-creative-writingfigure-5" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>GPT-4 连贯性评分</th><th>人类偏好</th></tr></thead><tbody><tr><td>IO</td><td>6.19</td><td>21/100</td></tr><tr><td>CoT</td><td>6.93</td><td>21/100</td></tr><tr><td><strong>ToT</strong></td><td><strong>7.56</strong></td><td><strong>41/100</strong></td></tr><tr><td>IO + Iterative Refine</td><td>7.67</td><td>-</td></tr><tr><td>ToT + Iterative Refine</td><td>7.91</td><td>-</td></tr></tbody></table></div>
+<p><strong>关键发现</strong>：</p>
+<ul>
+<li>ToT 在自动评分和人类偏好上均优于 CoT</li>
+<li>迭代细化对自然语言任务也有效</li>
+<li>ToT + 迭代细化达到最高分</li>
+</ul>
+<h3 id="43-mini-crosswordstable-3">4.3 Mini Crosswords（Table 3）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#43-mini-crosswordstable-3" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方法</th><th>字母级</th><th>单词级</th><th>游戏级</th></tr></thead><tbody><tr><td>IO</td><td>-</td><td>&lt;16%</td><td>0/20</td></tr><tr><td>CoT</td><td>-</td><td>&lt;16%</td><td>0/20</td></tr><tr><td><strong>ToT</strong></td><td><strong>54%</strong></td><td><strong>60%</strong></td><td><strong>4/20</strong></td></tr><tr><td>ToT + best state</td><td>-</td><td>-</td><td>7/20</td></tr><tr><td>ToT -prune</td><td>48%</td><td>52%</td><td>1/20</td></tr><tr><td>ToT -backtrack</td><td>32%</td><td>20%</td><td>0/20</td></tr></tbody></table></div>
+<p><strong>关键发现</strong>：</p>
+<ul>
+<li>ToT 显著优于无回溯的方法（IO/CoT）</li>
+<li>剪枝对性能重要（-prune 时性能下降）</li>
+<li>回溯是关键（-backtrack 时单词成功率从 60% 降到 20%）</li>
+</ul>
+<h3 id="44-消融实验总结">4.4 消融实验总结<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#44-消融实验总结" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>消融维度</th><th>结论</th></tr></thead><tbody><tr><td><strong>生成 vs 评估</strong></td><td>Game of 24 瓶颈在生成（GPT-4 生成 >> GPT-3.5 生成）</td></tr><tr><td><strong>剪枝</strong></td><td>重要但需改进（有时会剪掉正确解）</td></tr><tr><td><strong>回溯</strong></td><td>关键（去掉后性能大幅下降）</td></tr><tr><td><strong>思维粒度</strong></td><td>按问题特性设计最佳</td></tr><tr><td><strong>模型选择</strong></td><td>GPT-4 > GPT-3.5，但可通过组合降低成本</td></tr></tbody></table></div>
+<h2 id="五最终效果">五、最终效果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#五最终效果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="核心结论">核心结论<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心结论" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>ToT 显著增强 LLM 的问题求解能力</strong>：在三个需要非平凡规划/搜索的任务上均取得优越结果</li>
+<li><strong>通用性与模块化</strong>：IO、CoT、CoT-SC、自细化都是 ToT 的特例</li>
+<li><strong>无需额外训练</strong>：仅用预训练 LM 即可</li>
+<li><strong>思维分解是关键设计选择</strong>：需平衡”小到大到可评估”</li>
+</ol>
+<h3 id="局限性">局限性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#局限性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>局限</th><th>说明</th></tr></thead><tbody><tr><td><strong>成本</strong></td><td>ToT 需要比 CoT 多 5-100 倍的 token</td></tr><tr><td><strong>任务范围</strong></td><td>仅在三个相对简单的任务上验证</td></tr><tr><td><strong>评估不完美</strong></td><td>LM 自评估有时会错误剪枝</td></tr><tr><td><strong>模型依赖</strong></td><td>效果高度依赖底层 LM 能力</td></tr></tbody></table></div>
+<h3 id="学术贡献">学术贡献<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#学术贡献" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>首次将树搜索与 LLM 推理系统结合</li>
+<li>提出 LM 自评估作为搜索启发式的新范式</li>
+<li>展示了一条从 System 1 到 System 2 的增强路径</li>
+</ol>
+<h3 id="个人评价">个人评价<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#个人评价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>创新点</strong>：</p>
+<ul>
+<li>将经典 AI 的树搜索理论与现代 LLM 优雅结合</li>
+<li>四组件模块化设计极具扩展性</li>
+<li>自评估机制是真正的创新——用 LM 评估 LM</li>
+</ul>
+<p><strong>可改进方向</strong>：</p>
+<ul>
+<li>成本问题：未来可通过早停、动态 beam、混合模型降低成本</li>
+<li>更复杂任务验证：机器人规划、代码调试等</li>
+<li>训练增强：用 ToT 风格的反事实决策微调 LM</li>
+<li>更优搜索算法：A*、MCTS 等尚未探索</li>
+</ul>
+<hr/>
+<h2 id="相关页面">相关页面<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#相关页面" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../论文/tree_of_thoughts/来源" class="internal internal-link alias" data-slug="论文/tree_of_thoughts/来源">论文/Tree_of_Thoughts/来源</a> — 论文来源信息</li>
+<li><a href="../../论文/tree_of_thoughts/翻译" class="internal internal-link alias" data-slug="论文/tree_of_thoughts/翻译">论文/Tree_of_Thoughts/翻译</a> — 全文中文翻译</li>
+<li><a href="../../论文/tree_of_thoughts/deliberate-reasoning" class="internal internal-link alias" data-slug="论文/tree_of_thoughts/deliberate-reasoning">论文/Tree_of_Thoughts/Deliberate Reasoning</a> — 审慎推理概念</li>
+<li><a href="../../论文/tree_of_thoughts/thought-decomposition" class="internal internal-link alias" data-slug="论文/tree_of_thoughts/thought-decomposition">论文/Tree_of_Thoughts/Thought Decomposition</a> — 思维分解概念</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-633" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#tree-of-thoughts-论文笔记" data-for="tree-of-thoughts-论文笔记">Tree of Thoughts 论文笔记</a></li><li class="depth-1"><a href="#一解决的问题" data-for="一解决的问题">一、解决的问题</a></li><li class="depth-2"><a href="#研究背景" data-for="研究背景">研究背景</a></li><li class="depth-2"><a href="#核心痛点" data-for="核心痛点">核心痛点</a></li><li class="depth-2"><a href="#研究空白" data-for="研究空白">研究空白</a></li><li class="depth-2"><a href="#研究目标" data-for="研究目标">研究目标</a></li><li class="depth-1"><a href="#二主要工作" data-for="二主要工作">二、主要工作</a></li><li class="depth-2"><a href="#架构设计" data-for="架构设计">架构设计</a></li><li class="depth-2"><a href="#方法概述" data-for="方法概述">方法概述</a></li><li class="depth-2"><a href="#评估指标体系" data-for="评估指标体系">评估指标体系</a></li><li class="depth-1"><a href="#三研究的具体内容" data-for="三研究的具体内容">三、研究的具体内容</a></li><li class="depth-2"><a href="#31-问题形式化" data-for="31-问题形式化">3.1 问题形式化</a></li><li class="depth-2"><a href="#32-知识表示" data-for="32-知识表示">3.2 知识表示</a></li><li class="depth-2"><a href="#33-各方法模块的详细工作机制" data-for="33-各方法模块的详细工作机制">3.3 各方法/模块的详细工作机制</a></li><li class="depth-2"><a href="#34-算法伪代码" data-for="34-算法伪代码">3.4 算法伪代码</a></li><li class="depth-1"><a href="#四实验结果" data-for="四实验结果">四、实验结果</a></li><li class="depth-2"><a href="#41-game-of-24table-2" data-for="41-game-of-24table-2">4.1 Game of 24（Table 2）</a></li><li class="depth-2"><a href="#42-creative-writingfigure-5" data-for="42-creative-writingfigure-5">4.2 Creative Writing（Figure 5）</a></li><li class="depth-2"><a href="#43-mini-crosswordstable-3" data-for="43-mini-crosswordstable-3">4.3 Mini Crosswords（Table 3）</a></li><li class="depth-2"><a href="#44-消融实验总结" data-for="44-消融实验总结">4.4 消融实验总结</a></li><li class="depth-1"><a href="#五最终效果" data-for="五最终效果">五、最终效果</a></li><li class="depth-2"><a href="#核心结论" data-for="核心结论">核心结论</a></li><li class="depth-2"><a href="#局限性" data-for="局限性">局限性</a></li><li class="depth-2"><a href="#学术贡献" data-for="学术贡献">学术贡献</a></li><li class="depth-2"><a href="#个人评价" data-for="个人评价">个人评价</a></li><li class="depth-1"><a href="#相关页面" data-for="相关页面">相关页面</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li><a href="../../论文/tree_of_thoughts/deliberate-reasoning" class="internal">Deliberate Reasoning</a></li><li><a href="../../论文/tree_of_thoughts/thought-decomposition" class="internal">Thought Decomposition</a></li><li><a href="../../论文/tree_of_thoughts/来源" class="internal">来源</a></li><li><a href="../../论文/tree_of_thoughts/翻译" class="internal">翻译</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>

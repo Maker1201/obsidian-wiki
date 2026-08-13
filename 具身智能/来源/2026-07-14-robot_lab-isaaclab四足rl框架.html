@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>2026-07-14 robot_lab-IsaacLab四足RL框架</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Quartz 5"/><meta property="og:title" content="2026-07-14 robot_lab-IsaacLab四足RL框架"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="2026-07-14 robot_lab-IsaacLab四足RL框架"/><meta name="twitter:description" content="robot_lab：IsaacLab 时代的四足强化学习框架 基本信息 属性内容标题具身智能 | robot_lab之robot_lab篇——issac lab时代适合四足的强化学习框架来源微信公众号「敢敢AUTOHUB」作者敢敢不敢写bug发布日期2025-12-17原始链接mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ 核心要点 robot_lab 是一个基于 IsaacLab 的机器人强化学习扩展库，以独立扩展包形式运行，不依赖 Isaac Lab 核心代码库。重点分析了 MDP 组件（尤其是 rewards.py）以及完整的 Unitree B2W ..."/><meta property="og:description" content="robot_lab：IsaacLab 时代的四足强化学习框架 基本信息 属性内容标题具身智能 | robot_lab之robot_lab篇——issac lab时代适合四足的强化学习框架来源微信公众号「敢敢AUTOHUB」作者敢敢不敢写bug发布日期2025-12-17原始链接mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ 核心要点 robot_lab 是一个基于 IsaacLab 的机器人强化学习扩展库，以独立扩展包形式运行，不依赖 Isaac Lab 核心代码库。重点分析了 MDP 组件（尤其是 rewards.py）以及完整的 Unitree B2W ..."/><meta property="og:image:alt" content="robot_lab：IsaacLab 时代的四足强化学习框架 基本信息 属性内容标题具身智能 | robot_lab之robot_lab篇——issac lab时代适合四足的强化学习框架来源微信公众号「敢敢AUTOHUB」作者敢敢不敢写bug发布日期2025-12-17原始链接mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ 核心要点 robot_lab 是一个基于 IsaacLab 的机器人强化学习扩展库，以独立扩展包形式运行，不依赖 Isaac Lab 核心代码库。重点分析了 MDP 组件（尤其是 rewards.py）以及完整的 Unitree B2W ..."/><meta property="twitter:domain" content="maker1201.github.io/obsidian-wiki"/><meta property="og:url" content="https://maker1201.github.io/obsidian-wiki/具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架"/><meta property="twitter:url" content="https://maker1201.github.io/obsidian-wiki/具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="robot_lab：IsaacLab 时代的四足强化学习框架 基本信息 属性内容标题具身智能 | robot_lab之robot_lab篇——issac lab时代适合四足的强化学习框架来源微信公众号「敢敢AUTOHUB」作者敢敢不敢写bug发布日期2025-12-17原始链接mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ 核心要点 robot_lab 是一个基于 IsaacLab 的机器人强化学习扩展库，以独立扩展包形式运行，不依赖 Isaac Lab 核心代码库。重点分析了 MDP 组件（尤其是 rewards.py）以及完整的 Unitree B2W ..."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://maker1201.github.io/obsidian-wiki/具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架-og-image.webp"/><meta property="og:image:url" content="https://maker1201.github.io/obsidian-wiki/具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架-og-image.webp"/><meta name="twitter:image" content="https://maker1201.github.io/obsidian-wiki/具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="具身智能/来源/2026-07-14-robot_lab-isaaclab四足rl框架" data-basepath="/obsidian-wiki"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Quartz 5</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-139" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-139" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../具身智能/">具身智能</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../具身智能/来源/">来源</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>2026-07-14 robot_lab-IsaacLab四足RL框架</a></div></nav><h1 class="article-title">2026-07-14 robot_lab-IsaacLab四足RL框架</h1><details class="note-properties metadata-container" open data-collapsed="false"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/来源" class="internal internal-link tag-link">来源</a><span class="note-properties-separator">, </span><a href="../../tags/具身智能" class="internal internal-link tag-link">具身智能</a><span class="note-properties-separator">, </span><a href="../../tags/四足机器人" class="internal internal-link tag-link">四足机器人</a><span class="note-properties-separator">, </span><a href="../../tags/isaaclab" class="internal internal-link tag-link">isaaclab</a><span class="note-properties-separator">, </span><a href="../../tags/robot_lab" class="internal internal-link tag-link">robot_lab</a><span class="note-properties-separator">, </span><a href="../../tags/强化学习" class="internal internal-link tag-link">强化学习</a><span class="note-properties-separator">, </span><a href="../../tags/轮腿机器人" class="internal internal-link tag-link">轮腿机器人</a><span class="note-properties-separator">, </span><a href="../../tags/unitree-b2w" class="internal internal-link tag-link">unitree-b2w</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta"><time datetime="2026-07-13T16:00:00.000Z">Jul 14, 2026</time><span>9 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="robot_labisaaclab-时代的四足强化学习框架">robot_lab：IsaacLab 时代的四足强化学习框架<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#robot_labisaaclab-时代的四足强化学习框架" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="基本信息">基本信息<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基本信息" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>属性</th><th>内容</th></tr></thead><tbody><tr><td>标题</td><td>具身智能 | robot_lab之robot_lab篇——issac lab时代适合四足的强化学习框架</td></tr><tr><td>来源</td><td>微信公众号「敢敢AUTOHUB」</td></tr><tr><td>作者</td><td>敢敢不敢写bug</td></tr><tr><td>发布日期</td><td>2025-12-17</td></tr><tr><td>原始链接</td><td><a href="https://mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ" class="external external-link">https://mp.weixin.qq.com/s/cMfzAPNkbp1PXrpsPuIEtQ<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></td></tr></tbody></table></div>
+<h2 id="核心要点">核心要点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心要点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>robot_lab 是一个基于 <strong>IsaacLab</strong> 的机器人强化学习扩展库，以独立扩展包形式运行，不依赖 Isaac Lab 核心代码库。重点分析了 MDP 组件（尤其是 <code>rewards.py</code>）以及完整的 Unitree B2W 轮腿机器人训练流程。</p>
+<h2 id="框架架构">框架架构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#框架架构" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="项目结构">项目结构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#项目结构" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>robot_lab/
+├── assets/            # 机器人 URDF 资产配置（Unitree 系列、FFTAI 系列）
+├── tasks/
+│   └── locomotion/velocity/
+│       ├── mdp/       # 核心 MDP 组件
+│       │   ├── rewards.py       # 奖励函数定义（20+ 种）
+│       │   ├── commands.py      # 命令生成器
+│       │   ├── observations.py  # 观察空间定义
+│       │   ├── events.py        # 域随机化事件
+│       │   └── curriculums.py   # 课程学习
+│       └── config/    # 机器人特定配置
+│           ├── quadruped/       # 四足机器人
+│           ├── wheeled/         # 轮式机器人
+│           └── humanoid/        # 人形机器人
+├── third_party/       # AMP（Adversarial Motion Priors）工具
+├── scripts/           # 训练/播放/工具脚本
+│   ├── rsl_rl/        # RSL RL PPO 训练脚本
+│   ├── base/          # 基础 RL 训练
+│   └── tools/         # URDF 转换、批量训练等
+└── data/Robots/       # 机器人模型文件
+    ├── Unitree/       # A1, B2, Go2, B2W, Go2W
+    └── FFTAI/
+</code></pre>
+<h3 id="核心设计模式配置继承">核心设计模式：配置继承<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心设计模式配置继承" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>框架采用 Python <code>@configclass</code> 装饰器的<strong>多层继承</strong>设计：</p>
+<pre><code>LocomotionVelocityRoughEnvCfg (velocity_env_cfg.py)   ← 基类：定义 MDP 通用框架
+  └── UnitreeB2WRoughEnvCfg (rough_env_cfg.py)        ← 子类：B2W 特定调整
+       └── UnitreeB2WFlatEnvCfg (flat_env_cfg.py)     ← 孙类：平坦地形简化版
+</code></pre>
+<p>每个层级只需覆写差异部分，大幅减少配置冗余。</p>
+<h2 id="mdp-组件详解">MDP 组件详解<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mdp-组件详解" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-rewardscfg--奖励函数系统rewardspy">1. RewardsCfg — 奖励函数系统（<code>rewards.py</code>）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-rewardscfg--奖励函数系统rewardspy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>奖励项按功能分为五类，基类全部初始化为 <code>weight=0.0</code>，子类按需覆写权重：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>类别</th><th>奖励项</th><th>功能</th><th style="text-align:center;">B2W Rough 权重</th></tr></thead><tbody><tr><td><strong>根部惩罚</strong></td><td><code>lin_vel_z_l2</code></td><td>惩罚 Z 轴垂直速度</td><td style="text-align:center;">-2.0</td></tr><tr><td></td><td><code>ang_vel_xy_l2</code></td><td>惩罚 XY 平面角速度</td><td style="text-align:center;">-0.05</td></tr><tr><td></td><td><code>flat_orientation_l2</code></td><td>投影重力 XY 分量，保持水平姿态</td><td style="text-align:center;">0（关闭）</td></tr><tr><td></td><td><code>base_height_l2</code></td><td>高度跟踪（支持地形自适应调整 target_height）</td><td style="text-align:center;">-10.0</td></tr><tr><td><strong>关节惩罚</strong></td><td><code>joint_torques_l2</code></td><td>扭矩惩罚，提升能效</td><td style="text-align:center;">-1e-5</td></tr><tr><td></td><td><code>joint_acc_l2</code></td><td>加速度平滑惩罚</td><td style="text-align:center;">-1e-7</td></tr><tr><td></td><td><code>joint_pos_limits</code></td><td>关节限位软约束</td><td style="text-align:center;">-5.0</td></tr><tr><td></td><td><code>joint_power</code></td><td>功率惩罚（velocity x torque）</td><td style="text-align:center;">-1e-5</td></tr><tr><td></td><td><code>joint_mirror</code></td><td>左右关节对称性</td><td style="text-align:center;">-0.05</td></tr><tr><td><strong>动作惩罚</strong></td><td><code>action_rate_l2</code></td><td>动作平滑性</td><td style="text-align:center;">-0.01</td></tr><tr><td><strong>速度跟踪</strong></td><td><code>track_lin_vel_xy_exp</code></td><td>线速度跟踪（指数核）</td><td style="text-align:center;">3.0</td></tr><tr><td></td><td><code>track_ang_vel_z_exp</code></td><td>角速度跟踪</td><td style="text-align:center;">1.5</td></tr><tr><td><strong>足部/接触</strong></td><td><code>feet_slide</code></td><td>足部滑动惩罚</td><td style="text-align:center;">-0.1</td></tr><tr><td></td><td><code>feet_stumble</code></td><td>足部碰撞垂直障碍</td><td style="text-align:center;">-0.1</td></tr><tr><td></td><td><code>undesired_contacts</code></td><td>非足部身体接触惩罚</td><td style="text-align:center;">-1.0</td></tr><tr><td></td><td><code>upward</code></td><td>保持向上姿态</td><td style="text-align:center;">3.0</td></tr></tbody></table></div>
+<h4 id="关键技术点">关键技术点<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关键技术点" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>速度跟踪的指数核设计</strong>：</p>
+<pre><code>reward = exp(-error / std²) * clamp(projected_gravity_z, 0, 0.7) / 0.7
+</code></pre>
+<ul>
+<li><code>exp(-error/std²)</code> 将误差映射为 [0, 1]，误差越小奖励越高</li>
+<li><code>std</code> 参数控制对误差的敏感度</li>
+<li>重力投影调制因子确保只有在直立姿态时才有正向奖励</li>
+</ul>
+<p><strong>基座高度控制的自适应地形</strong>：
+<code>base_height_l2</code> 通过 RayCaster 传感器射线击中信息自动调整目标高度：<code>adjusted_target_height = target_height + mean(ray_hits_z)</code>，使机器人在粗糙地形上也能正确维持期望高度。</p>
+<p><strong>关节位置惩罚的动态策略</strong>（<code>joint_pos_penalty</code>）：</p>
+<ul>
+<li>有速度指令或机器人正在运动时：正常惩罚关节偏离默认位置</li>
+<li>无指令且静止时：惩罚力度放大 5 倍（<code>stand_still_scale=5.0</code>），强制保持站立姿态</li>
+</ul>
+<h3 id="2-gaitreward--步态强制奖励类">2. GaitReward — 步态强制奖励类<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-gaitreward--步态强制奖励类" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>参见独立概念页：<a href="../../具身智能/概念/步态奖励-gaitreward" class="internal internal-link alias" data-slug="具身智能/概念/步态奖励-gaitreward">具身智能/概念/步态奖励 GaitReward</a></p>
+<p>核心设计：将四足的两对同步脚（如 FL+RR、FR+RL）通过<strong>同步奖励</strong>（<code>_sync_reward_func</code>：惩罚同一对脚接触/腾空时间差）和<strong>异步奖励</strong>（<code>_async_reward_func</code>：惩罚不同对脚同时接触/腾空）的<strong>乘积组合</strong>，强制机器人学习小跑等特定步态。</p>
+<h3 id="3-observationscfg--观察空间">3. ObservationsCfg — 观察空间<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-observationscfg--观察空间" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>分为 <strong>Policy组</strong>（含噪声/数据损坏）和 <strong>Critic组</strong>（不含噪声）：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>观察项</th><th>函数</th><th>说明</th><th>噪声</th></tr></thead><tbody><tr><td><code>base_lin_vel</code></td><td><code>mdp.base_lin_vel</code></td><td>基座线速度</td><td>U(-0.1, 0.1)</td></tr><tr><td><code>base_ang_vel</code></td><td><code>mdp.base_ang_vel</code></td><td>基座角速度</td><td>U(-0.2, 0.2)</td></tr><tr><td><code>projected_gravity</code></td><td><code>mdp.projected_gravity</code></td><td>投影重力向量</td><td>U(-0.05, 0.05)</td></tr><tr><td><code>velocity_commands</code></td><td><code>mdp.generated_commands</code></td><td>速度指令</td><td>无</td></tr><tr><td><code>joint_pos</code></td><td><code>mdp.joint_pos_rel</code></td><td>关节位置（相对默认值）</td><td>U(-0.01, 0.01)</td></tr><tr><td><code>joint_vel</code></td><td><code>mdp.joint_vel_rel</code></td><td>关节速度</td><td>U(-1.5, 1.5)</td></tr><tr><td><code>actions</code></td><td><code>mdp.last_action</code></td><td>上一步动作</td><td>无</td></tr><tr><td><code>height_scan</code></td><td><code>mdp.height_scan</code></td><td>高度扫描（地形感知）</td><td>U(-0.1, 0.1)</td></tr></tbody></table></div>
+<p>B2W 定制：使用 <code>joint_pos_rel_without_wheel</code> 替换 <code>joint_pos_rel</code>，将轮子关节位置置零，避免轮子旋转角度干扰姿态观察。</p>
+<h3 id="4-eventscfg--域随机化">4. EventsCfg — 域随机化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-eventscfg--域随机化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>参见独立概念页：<a href="../../具身智能/概念/域随机化" class="internal internal-link alias" data-slug="具身智能/概念/域随机化">具身智能/概念/域随机化</a></p>
+<p>三种触发模式的随机化事件：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>模式</th><th>事件</th><th>用途</th></tr></thead><tbody><tr><td><strong>startup</strong></td><td><code>randomize_rigid_body_material</code></td><td>随机化摩擦系数</td></tr><tr><td></td><td><code>randomize_rigid_body_mass</code></td><td>随机化质量（±3.0 kg add）</td></tr><tr><td></td><td><code>randomize_rigid_body_inertia</code></td><td>随机化惯性张量（0.5-1.5 scale）</td></tr><tr><td></td><td><code>randomize_com_positions</code></td><td>随机化质心位置（±0.1 m add）</td></tr><tr><td><strong>reset</strong></td><td><code>randomize_apply_external_force_torque</code></td><td>外部力/扭矩扰动（±30N / ±10Nm）</td></tr><tr><td></td><td><code>randomize_reset_joints</code></td><td>关节初始位置/速度随机化</td></tr><tr><td></td><td><code>randomize_actuator_gains</code></td><td>执行器刚度/阻尼随机化（log-uniform, 0.5-2.0 scale）</td></tr><tr><td></td><td><code>randomize_reset_base</code></td><td>初始基座姿态/速度随机化</td></tr><tr><td><strong>interval</strong></td><td><code>randomize_push_robot</code></td><td>间隔 10-15s 随机推动机器人</td></tr></tbody></table></div>
+<h3 id="5-curriculumcfg--课程学习">5. CurriculumCfg — 课程学习<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-curriculumcfg--课程学习" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>两层课程学习：</p>
+<ol>
+<li><strong>地形课程</strong>（<code>terrain_levels_vel</code>）：随着训练推进，自动增加地形粗糙度</li>
+<li><strong>指令课程</strong>（<code>command_levels_vel</code>）：当线速度跟踪奖励超过理论最大值 80% 时，自动扩大速度指令范围（步长 ±0.1，上限 max_curriculum=1.5）</li>
+</ol>
+<h2 id="unitree-b2w-训练流程">Unitree B2W 训练流程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#unitree-b2w-训练流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="两阶段训练">两阶段训练<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#两阶段训练" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>阶段</th><th>环境</th><th>配置</th><th style="text-align:center;">迭代</th><th>目标</th></tr></thead><tbody><tr><td>初始</td><td>平坦地形</td><td><code>UnitreeB2WFlatEnvCfg</code></td><td style="text-align:center;">5,000</td><td>学习基础控制策略</td></tr><tr><td>进阶</td><td>粗糙地形</td><td><code>UnitreeB2WRoughEnvCfg</code></td><td style="text-align:center;">20,000</td><td>获得鲁棒运动策略</td></tr></tbody></table></div>
+<h3 id="混合动作空间">混合动作空间<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#混合动作空间" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>B2W 是轮腿混合机器人，动作空间分为两类：</p>
+<pre><code>腿部关节（前 12 个）: joint_pos  → 位置控制 (scale=0.125/0.25)
+轮子关节（后 4 个）:  joint_vel  → 速度控制 (scale=5.0)
+</code></pre>
+<h3 id="ppo-超参数">PPO 超参数<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ppo-超参数" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>参数</th><th style="text-align:center;">值</th><th>参数</th><th style="text-align:center;">值</th></tr></thead><tbody><tr><td>网络结构</td><td style="text-align:center;">[512, 256, 128]</td><td>激活函数</td><td style="text-align:center;">ELU</td></tr><tr><td>学习率</td><td style="text-align:center;">1e-3</td><td>调度器</td><td style="text-align:center;">adaptive</td></tr><tr><td>折扣因子 γ</td><td style="text-align:center;">0.99</td><td>GAE λ</td><td style="text-align:center;">0.95</td></tr><tr><td>剪切参数</td><td style="text-align:center;">0.2</td><td>熵系数</td><td style="text-align:center;">0.01</td></tr><tr><td>学习轮数</td><td style="text-align:center;">5</td><td>Mini-batch</td><td style="text-align:center;">4</td></tr><tr><td>期望 KL</td><td style="text-align:center;">0.01</td><td>梯度裁剪</td><td style="text-align:center;">1.0</td></tr><tr><td>每环境步数</td><td style="text-align:center;">24</td><td>Episode 长度</td><td style="text-align:center;">20s</td></tr><tr><td>并行环境数</td><td style="text-align:center;">4096</td><td>仿真 dt</td><td style="text-align:center;">0.005s</td></tr><tr><td>Decimation</td><td style="text-align:center;">4</td><td>控制频率</td><td style="text-align:center;">50Hz</td></tr></tbody></table></div>
+<h2 id="技术亮点总结">技术亮点总结<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#技术亮点总结" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>模块化配置继承</strong>：通过 <code>@configclass</code> + 多级继承，消除配置冗余，机器人切换只需覆写差异部分</li>
+<li><strong>精心设计的奖励函数</strong>：指数核速度跟踪 + 重力投影调制 + 动态惩罚策略（运动/静止区分）</li>
+<li><strong>GaitReward 类</strong>：通过同步/异步奖励的乘法组合，精确强制四足步态</li>
+<li><strong>全面的域随机化</strong>：startup + reset + interval 三层随机化，覆盖质量、惯性、摩擦、质心、执行器、外部扰动</li>
+<li><strong>自适应课程学习</strong>：地形难度 + 速度指令范围双重课程</li>
+<li><strong>B2W 的混合动作空间</strong>：腿部位置控制 + 轮子速度控制，为轮腿机器人提供范式</li>
+</ol>
+<h2 id="参考链接">参考链接<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#参考链接" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="https://blog.csdn.net/weixin_52162723/article/details/146324140" class="external external-link">https://blog.csdn.net/weixin_52162723/article/details/146324140<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><a href="https://blog.csdn.net/weixin_52162723/article/details/146350272" class="external external-link">https://blog.csdn.net/weixin_52162723/article/details/146350272<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><a href="https://blog.csdn.net/weixin_52162723/article/details/146360110" class="external external-link">https://blog.csdn.net/weixin_52162723/article/details/146360110<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+<li><a href="https://blog.csdn.net/weixin_52162723/article/details/146363030" class="external external-link">https://blog.csdn.net/weixin_52162723/article/details/146363030<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-138" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#robot_labisaaclab-时代的四足强化学习框架" data-for="robot_labisaaclab-时代的四足强化学习框架">robot_lab：IsaacLab 时代的四足强化学习框架</a></li><li class="depth-1"><a href="#基本信息" data-for="基本信息">基本信息</a></li><li class="depth-1"><a href="#核心要点" data-for="核心要点">核心要点</a></li><li class="depth-1"><a href="#框架架构" data-for="框架架构">框架架构</a></li><li class="depth-2"><a href="#项目结构" data-for="项目结构">项目结构</a></li><li class="depth-2"><a href="#核心设计模式配置继承" data-for="核心设计模式配置继承">核心设计模式：配置继承</a></li><li class="depth-1"><a href="#mdp-组件详解" data-for="mdp-组件详解">MDP 组件详解</a></li><li class="depth-2"><a href="#1-rewardscfg--奖励函数系统rewardspy" data-for="1-rewardscfg--奖励函数系统rewardspy">1. RewardsCfg — 奖励函数系统（rewards.py）</a></li><li class="depth-2"><a href="#2-gaitreward--步态强制奖励类" data-for="2-gaitreward--步态强制奖励类">2. GaitReward — 步态强制奖励类</a></li><li class="depth-2"><a href="#3-observationscfg--观察空间" data-for="3-observationscfg--观察空间">3. ObservationsCfg — 观察空间</a></li><li class="depth-2"><a href="#4-eventscfg--域随机化" data-for="4-eventscfg--域随机化">4. EventsCfg — 域随机化</a></li><li class="depth-2"><a href="#5-curriculumcfg--课程学习" data-for="5-curriculumcfg--课程学习">5. CurriculumCfg — 课程学习</a></li><li class="depth-1"><a href="#unitree-b2w-训练流程" data-for="unitree-b2w-训练流程">Unitree B2W 训练流程</a></li><li class="depth-2"><a href="#两阶段训练" data-for="两阶段训练">两阶段训练</a></li><li class="depth-2"><a href="#混合动作空间" data-for="混合动作空间">混合动作空间</a></li><li class="depth-2"><a href="#ppo-超参数" data-for="ppo-超参数">PPO 超参数</a></li><li class="depth-1"><a href="#技术亮点总结" data-for="技术亮点总结">技术亮点总结</a></li><li class="depth-1"><a href="#参考链接" data-for="参考链接">参考链接</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../" class="internal">index</a></li><li><a href="../../具身智能/概念/域随机化" class="internal">域随机化</a></li><li><a href="../../具身智能/概念/步态奖励-gaitreward" class="internal">步态奖励 GaitReward</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-3eea7814.js" type="module" data-persist="true"></script></html>
